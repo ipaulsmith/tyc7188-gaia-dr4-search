@@ -1,6 +1,6 @@
 """Parallax of C with and without scan-angle terms (Section 4, item 1 of the paper).
 
-Run from the package root:  python3 recheck/parallax_scan_terms.py
+Run from the package root:  python recheck/parallax_scan_terms.py
 Uses the reader and the model of astrometry.py. The orbit shapes are the best
 values printed in astrometry_out.txt (free fit, and fit with scan-angle terms).
 The errors are for these shapes held fixed.

@@ -1,11 +1,17 @@
-"""Шаг 2. Все источники Gaia DR4 в круге 10 000 а.е. вокруг каждой главной звезды.
+"""Step 2. Which Gaia DR4 sources lie within 10 000 au of each central star?
 
-Радиус круга в угл. сек = 10 * parallax(мсд) (10 000 а.е. на расстоянии 1000/parallax пк).
-Берём ВСЕ источники в круге, без фильтра по параллаксу: отбор делает шаг 3.
-Проверка полноты: для каждой пачки кругов отдельный COUNT(*) с тем же условием;
-число строк должно совпасть. Пачка, которая не прошла (таймаут 60 с), делится пополам.
+Question: what are all the sources in the cone around every central star?
 
-Можно запускать и для сдвинутых центров (шаг 5): run_cones(centres, tag).
+Cone radius in arcsec = 10 * parallax (mas): 10 000 au at a distance of 1000/parallax pc.
+ALL sources in the cone are taken, with no parallax filter: step 3 does the selection.
+Completeness check: for every batch of cones a separate COUNT(*) with the same condition;
+the number of rows has to be the same. A batch that fails (60 s timeout) is split in two.
+
+Inputs: out/t1_primaries.csv; Gaia archive (or the saved answers in raw/).
+Outputs: out/t2_cone_sources.csv (111 626 sources), out/s2_summary.json.
+Run: python s2_neighbours.py   (from selection/)
+run_cones(centres, tag) also works for other centres: the --live mode of the
+dr4-multiples command calls it. No other script of this folder does.
 """
 import csv, json, math, os, sys
 from gtap import tap_many, OUT, TapError
@@ -15,7 +21,7 @@ COLS = ("source_id, ra, dec, parallax, parallax_error, pmra, pmdec, pmra_error, 
 
 
 def angsep(ra1, de1, ra2, de2):
-    """угловое расстояние, угл. сек (гаверсинус)"""
+    """angular distance in arcsec (haversine formula)"""
     r1, d1, r2, d2 = map(math.radians, (ra1, de1, ra2, de2))
     a = math.sin((d2 - d1) / 2) ** 2 + math.cos(d1) * math.cos(d2) * math.sin((r2 - r1) / 2) ** 2
     return math.degrees(2 * math.asin(min(1.0, math.sqrt(a)))) * 3600
@@ -28,17 +34,17 @@ def _cond(c):
 
 def _queries(cs, tag, extra, count=True):
     where = "(" + " OR ".join(_cond(c) for c in cs) + ")" + extra
-    if not count:  # без контрольного COUNT (полнота: нет ошибки и меньше 50 000 строк)
+    if not count:  # no control COUNT (completeness: no error and fewer than 50 000 rows)
         return [None, (f"SELECT {COLS} FROM gaiadr4.gaia_source WHERE {where}", tag, dict(expect_cols=["source_id"], tries=2))]
     return [(f"SELECT COUNT(*) AS n FROM gaiadr4.gaia_source WHERE {where}", tag + "_count", dict(tries=2)),
             (f"SELECT {COLS} FROM gaiadr4.gaia_source WHERE {where}", tag, dict(expect_cols=["source_id"], tries=2))]
 
 
 def run_cones(centres, tag, batch=20, extra="", count=True):
-    """centres: список dict(id, ra, dec, radius[arcsec]). Возвращает
-    ({id: [строки в круге с полем sep]}, {id: ошибка}). Пачки идут в 4 потока;
-    пачка с ошибкой или неполным ответом делится пополам, одиночный круг с ошибкой
-    записывается в ошибки."""
+    """centres: list of dict(id, ra, dec, radius[arcsec]). Returns
+    ({id: [rows in the cone, with the field sep]}, {id: error}). Batches run in 4 threads;
+    a batch with an error or an incomplete answer is split in two, a single cone with an error
+    is written to the errors."""
     found, errors = {}, {}
     pending = [centres[i:i + batch] for i in range(0, len(centres), batch)]
     while pending:
@@ -50,7 +56,7 @@ def run_cones(centres, tag, batch=20, extra="", count=True):
             cnt, rows = res[2 * k], res[2 * k + 1]
             err = cnt if isinstance(cnt, Exception) else rows if isinstance(rows, Exception) else None
             if err is None and cnt is not None and len(rows) != int(cnt[0]["n"]):
-                err = TapError(f"неполный ответ: {len(rows)} строк из {cnt[0]['n']}")
+                err = TapError(f"incomplete answer: {len(rows)} rows of {cnt[0]['n']}")
             if err is not None:
                 if len(cs) > 1:
                     h = len(cs) // 2; nxt += [cs[:h], cs[h:]]
@@ -61,7 +67,7 @@ def run_cones(centres, tag, batch=20, extra="", count=True):
                 found[c["id"]] = [dict(g, sep=s) for g in rows
                                   for s in [angsep(c["ra"], c["dec"], float(g["ra"]), float(g["dec"]))]
                                   if s <= c["radius"]]
-        print(f"{tag}: готово {len(found)}/{len(centres)} кругов, на повтор {len(nxt)} пачек, ошибок {len(errors)}", flush=True)
+        print(f"{tag}: done {len(found)}/{len(centres)} cones, {len(nxt)} batches to retry, {len(errors)} errors", flush=True)
         pending = nxt
     return found, errors
 

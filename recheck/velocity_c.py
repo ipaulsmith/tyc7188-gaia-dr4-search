@@ -1,4 +1,28 @@
-"""C velocities: fixed-template and angle checks, cadence, GALAH prediction with Gaia correlations."""
+"""Independent fit of the Gaia DR4 radial velocities of star C with the 477 d orbit shape.
+
+Question: do the velocities of C follow the 477 d orbit when its period, shape and phase
+are taken from the Gaia catalogue and only the amplitude and the mean velocity are fitted?
+
+Inputs: ../check2/data/rvs_C.csv (43 valid velocities), nss_multiple_orbits.csv (orbit of
+C, its errors and correlations) and ../check2/data/ast_C.csv (scan angles). Functions come
+from astrometry.py and velocity_a.py.
+
+Steps:
+ 1. Plain means of the velocities.
+ 2. Fit mean velocity, amplitude K and extra noise with the orbit shape held.
+ 3. The same fit at three set values of the extra noise: 0, the fitted value, 2.64 km/s.
+ 4. Add scan-angle terms (harmonics 1 and 2) for the velocities matched to a transit.
+ 5. Leave out the velocities with bit 56 of radial_velocity_status; two halves in time.
+ 6. Sinusoid scan of 6000 periods from 20 to 2000 d: data, residuals, model.
+ 7. Sign-flip test of the strongest residual peak, 2000 sets, two ways of grouping.
+ 8. Sign-flip test of the 477 d orbit itself: 20000 sets, signs flipped by groups of
+    velocities taken within a day.
+ 9. Correlations of the orbit values from the catalogue; predicted velocity at the date of
+    the GALAH spectrum of 2014, without and with these correlations.
+
+Outputs: the printed report (saved as velocity_c_out.txt).
+Run: cd recheck && python velocity_c.py > velocity_c_out.txt
+"""
 
 import csv
 import numpy as np

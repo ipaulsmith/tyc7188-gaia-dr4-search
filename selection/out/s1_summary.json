@@ -13,10 +13,10 @@
   "OrbitalAlternativeMultiple+SB2SB1": 15
  },
  "fate": {
-  "главная звезда поиска": 2077,
-  "параллакс <= 1 мсд": 160,
-  "нет параллакса": 20,
-  "нет строки в gaia_source": 1
+  "central star of the search": 2077,
+  "parallax <= 1 mas": 160,
+  "no parallax": 20,
+  "no row in gaia_source": 1
  },
  "primaries": 2077,
  "check_sum": true

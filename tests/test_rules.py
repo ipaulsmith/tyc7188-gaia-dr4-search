@@ -28,7 +28,7 @@ def _file_text(path):
 
 
 def test_imported_scripts_are_the_published_ones(root):
-    """The four scripts the package imports have the checksums of the published package."""
+    """The four scripts the package imports have the checksums listed in the root SHA256SUMS."""
     sums = dict(reversed(line.split(None, 1)) for line in (root / "SHA256SUMS").read_text().splitlines() if line)
     for rel in IMPORTED_SCRIPTS:
         assert _sha(root / rel) == sums[rel], rel

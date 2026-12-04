@@ -2,21 +2,21 @@
  "plan": {
   "primaries": 2077,
   "fate": {
-   "в круге нет других источников": 183,
-   "все соседи отброшены; дальше всех дошёл до: движение не совпадает": 91,
-   "все соседи отброшены; дальше всех дошёл до: качество параллакса соседа": 345,
-   "все соседи отброшены; дальше всех дошёл до: параллакс не совпадает": 1192,
-   "все соседи отброшены; дальше всех дошёл до: у соседа нет параллакса или движения": 21,
-   "есть попутчик": 245
+   "all neighbours rejected; the one that got furthest failed at: neighbour has no parallax or proper motion": 21,
+   "all neighbours rejected; the one that got furthest failed at: parallax quality of the neighbour": 345,
+   "all neighbours rejected; the one that got furthest failed at: parallaxes do not match": 1192,
+   "all neighbours rejected; the one that got furthest failed at: proper motions do not match": 91,
+   "has a companion": 245,
+   "no other source in the cone": 183
   },
   "fate_sum_ok": true,
   "pairs_considered": 111626,
   "pairs_reject_reason": {
-   "качество параллакса соседа": 86774,
-   "параллакс не совпадает": 17583,
-   "у соседа нет параллакса или движения": 6899,
-   "движение не совпадает": 117,
-   "прошла": 253
+   "parallax quality of the neighbour": 86774,
+   "parallaxes do not match": 17583,
+   "neighbour has no parallax or proper motion": 6899,
+   "proper motions do not match": 117,
+   "passed": 253
   },
   "bound_pairs": 253,
   "primaries_with_companion": 245,
@@ -31,21 +31,21 @@
  "elbadry": {
   "primaries": 2077,
   "fate": {
-   "в круге нет других источников": 183,
-   "все соседи отброшены; дальше всех дошёл до: движение не совпадает": 90,
-   "все соседи отброшены; дальше всех дошёл до: качество параллакса (обе звезды)": 706,
-   "все соседи отброшены; дальше всех дошёл до: параллакс не совпадает": 833,
-   "все соседи отброшены; дальше всех дошёл до: у соседа нет параллакса или движения": 21,
-   "есть попутчик": 244
+   "all neighbours rejected; the one that got furthest failed at: neighbour has no parallax or proper motion": 21,
+   "all neighbours rejected; the one that got furthest failed at: parallax quality (both stars)": 706,
+   "all neighbours rejected; the one that got furthest failed at: parallaxes do not match": 833,
+   "all neighbours rejected; the one that got furthest failed at: proper motions do not match": 90,
+   "has a companion": 244,
+   "no other source in the cone": 183
   },
   "fate_sum_ok": true,
   "pairs_considered": 111626,
   "pairs_reject_reason": {
-   "качество параллакса (обе звезды)": 99207,
-   "у соседа нет параллакса или движения": 6899,
-   "параллакс не совпадает": 5152,
-   "движение не совпадает": 116,
-   "прошла": 252
+   "parallax quality (both stars)": 99207,
+   "neighbour has no parallax or proper motion": 6899,
+   "parallaxes do not match": 5152,
+   "proper motions do not match": 116,
+   "passed": 252
   },
   "bound_pairs": 252,
   "primaries_with_companion": 244,

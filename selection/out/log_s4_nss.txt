@@ -1,1 +1,1 @@
-звёзд 498 {'two': 153, 'multi': 249, 'acc': 11, 'ecl': 10, 'rp': 72, 'rp_as_secondary': 68, 'strict': 152}
+stars 498 {'two': 153, 'multi': 249, 'acc': 11, 'ecl': 10, 'rp': 72, 'rp_as_secondary': 68, 'strict': 152}

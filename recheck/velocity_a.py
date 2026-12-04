@@ -1,4 +1,30 @@
-"""Independent velocity fits: covariance, nuisance profiles, label-invariant RVs and spectral window."""
+"""Independent fit of the Gaia DR4 radial velocities of star A: is the 505 d orbit in them?
+
+Question: do the velocities of the close pair Aa1 and Aa2 show the outer 505 d orbit of A,
+and how much do its amplitude and phase depend on how the velocities are selected and
+weighted?
+
+Inputs: ../check3/data/rvs_A_double.csv (23 transits with two sets of lines) and
+../check3/data/rvs_A_single.csv (11 transits with one blended line). The Gaia orbits of A
+are written below. groups and EPOCH come from astrometry.py.
+
+Steps:
+ 1. Model: mean velocity, the inner 17.4 d orbit for each line, an amplitude for the
+    blended line, the outer orbit with the catalogue shape. Fit the amplitude K of the
+    outer orbit and the extra noise (fit_model).
+ 2. Four variants, each with and without the outer orbit: grid-geometry, fixed-inner,
+    free-inner, correlated pairs.
+ 3. Let the time of periastron of the outer orbit go free; intervals of K.
+ 4. Separate amplitudes for the blended-line and the two-line velocities.
+ 5. K from simpler selections: midpoints of the two lines, the 11 blended lines, the 23
+    two-line transits extracted as a single star, all 34 with one template.
+ 6. window(): sinusoid scan of 3000 periods from 40 to 2500 d; the same scan of a noiseless
+    505 d orbit on the same dates; 5000 noise sets of each of three kinds.
+ 7. Fit with separate zero points for the two kinds of velocities.
+
+Outputs: the printed report (saved as velocity_a_out.txt).
+Run: cd recheck && python velocity_a.py > velocity_a_out.txt
+"""
 
 import csv
 from pathlib import Path

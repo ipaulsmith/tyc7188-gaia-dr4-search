@@ -1,8 +1,8 @@
-Скоростей 43, за 1958 сут; медианная ошибка 2.89 км/с
-Орбита Gaia с фазой из положений: K -5.24 км/с, выигрыш хи-квадрат 66.0
-Пики в сырых скоростях, сут: [497.9 523.  472.8 549.4] (выигрыш на 85: 49.9)
-Пики после вычитания орбиты 477 сут: [77.4 40.1 46.4 85.4] (выигрыш на 85: 12.3)
-Где отзывается чистая синусоида 477 сут при этих датах: [477.5 453.4 501.6 430.6]
-Сильнейший пик остатков 18.1; в перемешанных данных такой или сильнее в 22.7% случаев
-GALAH 2014: орбита предсказывает 17.0 км/с (разброс 13.7 до 20.0), среднее Gaia 16.7; измерено 17,5 до 18,1
-   орбита на дату GALAH (от 8.9 до 24.7); доля предсказаний выше 17,0: 50%
+Velocities: 43, over 1958 d; median error 2.89 km/s
+Gaia orbit with the phase from the positions: K -5.24 km/s, chi-square gain 66.0
+Peaks in the raw velocities, d: [497.9 523.  472.8 549.4] (gain at 85: 49.9)
+Peaks after subtracting the 477 d orbit: [77.4 40.1 46.4 85.4] (gain at 85: 12.3)
+Where a pure 477 d sine wave responds at these dates: [477.5 453.4 501.6 430.6]
+Strongest peak of the residuals 18.1; in shuffled data one this strong or stronger in 22.7% of cases
+GALAH 2014: the orbit predicts 17.0 km/s (spread 13.7 to 20.0), Gaia mean 16.7; measured 17.5 to 18.1
+   orbit at the GALAH date (from 8.9 to 24.7); share of predictions above 17.0: 50%

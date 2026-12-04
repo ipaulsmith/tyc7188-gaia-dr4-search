@@ -16,8 +16,8 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Astronomy",
 ]
-# numpy 2 changes how one published script writes its archive query, so its
-# cached answer is missed. The published scripts are not patched; numpy stays below 2.
+# numpy 2 changes how selection/s7_tyc_field.py writes its archive query, so its
+# saved answer is not found. numpy stays below 2.
 dependencies = [
   "numpy>=1.26,<2",
   "scipy",
@@ -37,11 +37,8 @@ test = ["pytest>=8"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/dr4_multiples"]
 
-[tool.hatch.build.targets.sdist]
-exclude = ["/unpublished", "/docs/unpublished.md"]
-
 [tool.uv]
-# The versions the published package was run with (README, "How to re-run").
+# The versions the scripts were run with (README, "Install").
 constraint-dependencies = ["numpy==1.26.4", "scipy==1.13.0", "matplotlib==3.9.4"]
 
 [tool.pytest.ini_options]
@@ -50,9 +47,9 @@ addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
 xfail_strict = true
 filterwarnings = [
   "error",
-  # The published scripts open files without closing them (for example
-  # json.load(open(...)) in selection/s4_count.py). They are not edited, so this
-  # one warning is let through. The "." stands for ":" which the syntax reserves.
+  # The search scripts open files without closing them (for example
+  # json.load(open(...)) in selection/s4_count.py), so this one warning is let
+  # through. The "." stands for ":" which the syntax reserves.
   "ignore:Exception ignored in. <_io.FileIO:pytest.PytestUnraisableExceptionWarning",
 ]
 log_level = "INFO"

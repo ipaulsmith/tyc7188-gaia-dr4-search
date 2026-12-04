@@ -1,6 +1,6 @@
 """Check the numbers printed in the paper against the output files of this package.
 
-Run from the package root:  python3 check_paper_numbers.py
+Run from the package root:  python check_paper_numbers.py
 Needs only the Python standard library. Prints one line per number and exits with
 code 1 if any line fails.
 

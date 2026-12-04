@@ -1,44 +1,44 @@
-C: проходов с принятыми ПЗС 93; из них с двумя пиками 92, смешанных 0
+C: transits with accepted CCDs 93; of them with two peaks 92, blended 0
 
-1. Официальная орбита C (P 477,31, e 0,212, a0 3,035 мсд) на наших проходах
-   добавочный шум 0.314 мсд на проход; параллакс 17.657 (Gaia 17,680); a0 3.051 ± 0.104 мсд
-   A,B,F,G наши [ 0.536  1.653 -1.962 -1.736]; Gaia (0,488, 1,689, -1,936, -1,735)
-   хи-квадрат без орбиты 1065.3, с орбитой 82.0
+1. Official orbit of C (P 477.31, e 0.212, a0 3.035 mas) on our transits
+   extra noise 0.314 mas per transit; parallax 17.657 (Gaia 17.680); a0 3.051 ± 0.104 mas
+   A,B,F,G ours [ 0.536  1.653 -1.962 -1.736]; Gaia (0.488, 1.689, -1.936, -1.735)
+   chi-square without the orbit 1065.3, with the orbit 82.0
 
-2. Поиск периода заново, все принятые проходы C (модель с ускорением)
-   P   477.2 сут: хи-квадрат 81.8
-   P   520.3 сут: хи-квадрат 442.0
-   P   130.6 сут: хи-квадрат 494.3
-   P   437.7 сут: хи-квадрат 532.7
-   при периоде ровно 477.31 сут лучший хи-квадрат 81.7
-   при периоде ровно 504.82 сут лучший хи-квадрат 275.3
+2. New period search, all accepted transits of C (model with acceleration)
+   P   477.2 d: chi-square 81.8
+   P   520.3 d: chi-square 442.0
+   P   130.6 d: chi-square 494.3
+   P   437.7 d: chi-square 532.7
+   with the period fixed at 477.31 d the best chi-square is 81.7
+   with the period fixed at 504.82 d the best chi-square is 275.3
 
-3. Те же подгонки по частям данных C
-   скан вдоль линии C-D (угол до 45°): проходов 38; лучший период 476.3 сут, a0 3.07 мсд, выигрыш 562; с периодом Gaia a0 2.44 ± 0.97, выигрыш 561
-   скан поперёк линии C-D (угол от 45°): проходов 55; лучший период 480.3 сут, a0 3.41 мсд, выигрыш 334; с периодом Gaia a0 3.50 ± 0.19, выигрыш 334
-   первая половина по времени: проходов 46; лучший период 460.0 сут, a0 3.57 мсд, выигрыш 136; с периодом Gaia a0 3.09 ± 0.30, выигрыш 133
-   вторая половина по времени: проходов 47; лучший период 492.3 сут, a0 3.00 мсд, выигрыш 273; с периодом Gaia a0 2.91 ± 0.18, выигрыш 270
+3. The same fits on parts of the data of C
+   scan along the line C-D (angle below 45°): transits 38; best period 476.3 d, a0 3.07 mas, gain 562; with the Gaia period a0 2.44 ± 0.97, gain 561
+   scan across the line C-D (angle from 45°): transits 55; best period 480.3 d, a0 3.41 mas, gain 334; with the Gaia period a0 3.50 ± 0.19, gain 334
+   first half in time: transits 46; best period 460.0 d, a0 3.57 mas, gain 136; with the Gaia period a0 3.09 ± 0.30, gain 133
+   second half in time: transits 47; best period 492.3 d, a0 3.00 mas, gain 273; with the Gaia period a0 2.91 ± 0.18, gain 270
 
-4. Отложенная проверка: проходы, которые Gaia отбросила (смешанные), по орбите из принятых
-   отброшенных проходов 27; разброс остатков без орбиты 3.56 мсд, с орбитой 4.13 мсд
-   медиана модуля остатка: без орбиты 3.53, с орбитой 4.19 мсд
+4. Held-out check: the transits that Gaia rejected (blended), against the orbit from the accepted ones
+   rejected transits 27; scatter of the residuals without the orbit 3.56 mas, with the orbit 4.13 mas
+   median absolute residual: without the orbit 3.53, with the orbit 4.19 mas
 
-5. Подделка от соседки: добавляем члены, привязанные к углу сканирования (2 и 3 гармоники)
-   лучший период 476.3 сут, a0 3.01 мсд; выигрыш над «только гармоники» 869; гармоники сами дают 122
+5. A fake signal from the neighbour: terms tied to the scan angle are added (harmonics 2 and 3)
+   best period 476.3 d, a0 3.01 mas; gain over "harmonics only" 869; the harmonics alone give 122
 
-6. Звезда D: видно ли у неё то же качание (так выглядела бы подделка из-за смешения света)
-   D: проходов 92, добавочный шум 1.44 мсд; с периодом 477,31 a0 0.68 ± 0.33 мсд, выигрыш 3.4 за 4 параметра
-   лучший период у D 337.8 сут, выигрыш 17.0
-   общих проходов 92; связь отклонений C и D (без орбиты): r = +0.17
-   связь отклонений D с орбитой C: r = +0.01 (подделка от смешения дала бы заметную отрицательную)
-   отклонение D на 1 мсд качания C: +0.01 мсд
+6. Star D: does it show the same wobble (a fake signal from blended light would look like this)
+   D: transits 92, extra noise 1.44 mas; with the period 477.31 a0 0.68 ± 0.33 mas, gain 3.4 for 4 parameters
+   best period of D 337.8 d, gain 17.0
+   shared transits 92; correlation of the deviations of C and D (without the orbit): r = +0.17
+   correlation of the deviations of D with the orbit of C: r = +0.01 (a fake signal from blending would give a clearly negative one)
+   deviation of D per 1 mas of the wobble of C: +0.01 mas
 
-7. Ложная тревога: перемешиваем остатки модели без орбиты между проходами C, 200 раз
-   настоящий выигрыш 984; в перемешанных данных максимум 288, 99-й процентиль 239
+7. False alarm: the residuals of the model without an orbit are shuffled between the transits of C, 200 times
+   real gain 984; in shuffled data the maximum is 288, the 99th percentile 239
 
-8. Звезда A: не тот же ли это сбой (505 против 477 сут)
-   A: проходов 108, шум 0.079 мсд; внешняя орбита a0 4.04 мсд (Gaia 4,02), внутренняя 0.38 (Gaia 0,39)
-   у A при внешнем периоде ровно 477.31 сут лучший хи-квадрат 5417.4
-   у A при внешнем периоде ровно 504.82 сут лучший хи-квадрат 95.1
-   поиск внешнего периода у A заново: лучший 505.5 сут
-   общих проходов A и C: 0 (номера разные, но времена близки: см. recheck/astrometry_out.txt, у 85 из 93 проходов C есть проход A в пределах 5,45 с)
+8. Star A: is this the same failure (505 against 477 d)
+   A: transits 108, noise 0.079 mas; outer orbit a0 4.04 mas (Gaia 4.02), inner 0.38 (Gaia 0.39)
+   for A with the outer period fixed at 477.31 d the best chi-square is 5417.4
+   for A with the outer period fixed at 504.82 d the best chi-square is 95.1
+   new search for the outer period of A: best 505.5 d
+   shared transits of A and C: 0 (the numbers differ but the times are close: see recheck/astrometry_out.txt, 85 of 93 transits of C have a transit of A within 5.45 s)

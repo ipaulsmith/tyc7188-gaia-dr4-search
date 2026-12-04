@@ -1,5 +1,18 @@
-"""Шаг 6. Подсадка искусственных спутников (PREREG.md): какую долю настоящих
-связанных спутников находят правила отбора. Сеть не нужна."""
+"""Step 6. What fraction of real bound companions does the pair rule find?
+
+Question: if a bound companion on a random orbit is placed next to every central star,
+how often does the rule accept it?
+
+Injection test of PREREG.md: 20 artificial companions per central star, semi-major axis
+50 to 15 000 au (uniform in the logarithm), eccentricity 0 to 0.9, total mass 1 to 3.5
+solar masses, random orientation and phase; companions that fall beyond 10 000 au on the
+sky are dropped; errors typical for the magnitude of the companion are added.
+No network needed.
+
+Inputs: out/t1_primaries.csv, out/t2_cone_sources.csv (for the median errors by magnitude).
+Outputs: out/t6_inject.csv, out/s6_summary.json.
+Run: python s6_inject.py   (from selection/)
+"""
 import csv, json, math, os
 import numpy as np
 from gtap import OUT
@@ -8,7 +21,7 @@ from crit import check
 rng = np.random.default_rng(20261204)
 P = list(csv.DictReader(open(os.path.join(OUT, "t1_primaries.csv"))))
 
-# медианные ошибки по блеску (звёзды в кругах шага 2 с параллаксом)
+# median errors by magnitude (stars in the cones of step 2 that have a parallax)
 G, EP, ER, ED = [], [], [], []
 for r in csv.DictReader(open(os.path.join(OUT, "t2_cone_sources.csv"))):
     if r["b_parallax_error"] and r["b_pmra_error"] and r["b_phot_g_mean_mag"]:
@@ -46,21 +59,21 @@ for p in P:
     E = kepler(rng.uniform(0, 2 * np.pi, n), e)
     x = a_au * (np.cos(E) - e); y = a_au * np.sqrt(1 - e ** 2) * np.sin(E)
     rr = a_au * (1 - e * np.cos(E))
-    n_mean = 2 * np.pi * np.sqrt(Mt / a_au ** 3)          # рад/год
-    vx = -a_au * n_mean * np.sin(E) / (1 - e * np.cos(E))   # а.е./год
+    n_mean = 2 * np.pi * np.sqrt(Mt / a_au ** 3)          # rad/yr
+    vx = -a_au * n_mean * np.sin(E) / (1 - e * np.cos(E))   # au/yr
     vy = a_au * n_mean * np.sqrt(1 - e ** 2) * np.cos(E) / (1 - e * np.cos(E))
     inc = np.arccos(rng.uniform(-1, 1, n)); om = rng.uniform(0, 2 * np.pi, n); Om = rng.uniform(0, 2 * np.pi, n)
     for j in range(n):
         co, so, cO, sO, ci, si = math.cos(om[j]), math.sin(om[j]), math.cos(Om[j]), math.sin(Om[j]), math.cos(inc[j]), math.sin(inc[j])
         R = np.array([[cO * co - sO * so * ci, -cO * so - sO * co * ci],
-                      [sO * co + cO * so * ci, -sO * so + cO * co * ci]])  # проекция на небо (X=север, Y=восток)
+                      [sO * co + cO * so * ci, -sO * so + cO * co * ci]])  # projection on the sky (X = north, Y = east)
         X, Y = R @ np.array([x[j], y[j]]); VX, VY = R @ np.array([vx[j], vy[j]])
         s_au = math.hypot(X, Y); theta = s_au * plx / 1000
         if s_au > 10000:
             continue
         gb = min(20.5, ga + rng.uniform(0, 6)); eb_p, eb_r, eb_d = errs(gb)
         ea_p, ea_r, ea_d = float(p["parallax_error"]), float(p["pmra_error"]), float(p["pmdec_error"])
-        dmu_de, dmu_ra = VX * plx, VY * plx                  # мсд/год
+        dmu_de, dmu_ra = VX * plx, VY * plx                  # mas/yr
         b = dict(parallax=plx + rng.normal(0, eb_p) - rng.normal(0, ea_p), parallax_error=eb_p,
                  pmra=float(p["pmra"]) + dmu_ra + rng.normal(0, eb_r) - rng.normal(0, ea_r), pmra_error=eb_r,
                  pmdec=float(p["pmdec"]) + dmu_de + rng.normal(0, eb_d) - rng.normal(0, ea_d), pmdec_error=eb_d,

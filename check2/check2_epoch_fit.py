@@ -1,15 +1,27 @@
-# Проверка 2: держится ли орбита 477 сут у C в отдельных проходах Gaia DR4.
-# Данные (DataLink EPOCH_ASTROMETRY, data-server Gaia DR4, скачано 04.12): data/ast_C.csv, data/ast_D.csv, data/ast_A.csv.
-# Модель по документации DR4, раздел CU3 4.5.1.2, уравнения 4.140-4.145:
-#   w = s*a + c*d,  s = sin(theta), c = cos(theta)
-#   a = a0 + t*pmra + B*X + G*Y + 1/2*ga*t^2;  d = d0 + t*pmdec + A*X + F*Y + 1/2*gd*t^2;  плюс parallax_factor_al * plx
-#   время tB = obs_time_tcb + obs_time_bary_corr, в годах от J2017.5
-# По каждому проходу берётся среднее по ПЗС AF1-AF9 (SM не используем, как советует ESA).
-# Запуск: cd check2 && /usr/bin/python3 check2_epoch_fit.py
+"""Check 2: does the 477 d orbit of star C hold in the individual transits of Gaia DR4?
+
+Question: if the orbit of C is fitted again from the single-transit positions, is it
+still there, and can blended light from the neighbour D, the scan direction or chance
+produce it?
+
+Inputs (DataLink EPOCH_ASTROMETRY of Gaia DR4): data/ast_C.csv, data/ast_D.csv,
+data/ast_A.csv.
+Model, from the DR4 documentation, section CU3 4.5.1.2, equations 4.140-4.145:
+  w = s*a + c*d,  s = sin(theta), c = cos(theta)
+  a = a0 + t*pmra + B*X + G*Y + 1/2*ga*t^2;  d = d0 + t*pmdec + A*X + F*Y + 1/2*gd*t^2;
+  plus parallax_factor_al * plx
+  time tB = obs_time_tcb + obs_time_bary_corr, in years from J2017.5
+For every transit the mean over the CCDs AF1-AF9 is taken (SM is not used, as ESA advises).
+Steps (numbered as in the output): 1 the official orbit on these transits; 2 a new period
+search; 3 the same fits on parts of the data; 4 the transits that Gaia rejected; 5 terms
+tied to the scan angle; 6 star D; 7 false-alarm test by shuffling; 8 star A.
+Outputs: the printed report (saved as check2_out.txt) and periodogram_C.txt.
+Run: cd check2 && python check2_epoch_fit.py > check2_out.txt
+"""
 import csv, numpy as np
 csv.field_size_limit(10**8)
 J2010_JD, J2017_5_JD = 2455197.5, 2457936.875
-PA_D = 95.13                      # направление C -> D, градусы (по координатам Gaia DR4)
+PA_D = 95.13                      # direction C -> D, degrees (from the Gaia DR4 coordinates)
 
 def arr(s):
     s = s.strip().strip('()')
@@ -97,28 +109,28 @@ def refine(D, idx, jit, P0, e0, tp0, extra=(), harm=False, span=0.03):
 Ps = np.exp(np.linspace(np.log(60), np.log(2500), 260))
 OFF_C = (477.30875, 0.21221, 217.902)
 C = load('data/ast_C.csv'); nC = len(C['W']); ALL = np.arange(nC)
-print(f'C: проходов с принятыми ПЗС {nC}; из них с двумя пиками {C["MP"].sum()}, смешанных {C["BL"].sum()}')
+print(f'C: transits with accepted CCDs {nC}; of them with two peaks {C["MP"].sum()}, blended {C["BL"].sum()}')
 JIT = jit_for(C, ALL, orbits=[OFF_C])
 
 print()
-print('1. Официальная орбита C (P 477,31, e 0,212, a0 3,035 мсд) на наших проходах')
+print('1. Official orbit of C (P 477.31, e 0.212, a0 3.035 mas) on our transits')
 p, cov, c2o = fit(C, ALL, JIT, orbits=[OFF_C]); _, _, c2n = fit(C, ALL, JIT)
-print(f'   добавочный шум {JIT:.3f} мсд на проход; параллакс {p[4]:.3f} (Gaia 17,680); a0 {a0_of(p[7:]):.3f} ± {a0_err(p, cov, slice(7, 11)):.3f} мсд')
-print(f'   A,B,F,G наши {np.round(p[7:], 3)}; Gaia (0,488, 1,689, -1,936, -1,735)')
-print(f'   хи-квадрат без орбиты {c2n:.1f}, с орбитой {c2o:.1f}')
+print(f'   extra noise {JIT:.3f} mas per transit; parallax {p[4]:.3f} (Gaia 17.680); a0 {a0_of(p[7:]):.3f} ± {a0_err(p, cov, slice(7, 11)):.3f} mas')
+print(f'   A,B,F,G ours {np.round(p[7:], 3)}; Gaia (0.488, 1.689, -1.936, -1.735)')
+print(f'   chi-square without the orbit {c2n:.1f}, with the orbit {c2o:.1f}')
 
 print()
-print('2. Поиск периода заново, все принятые проходы C (модель с ускорением)')
+print('2. New period search, all accepted transits of C (model with acceleration)')
 best, arg = best_orbit(C, ALL, JIT, Ps, ntp=24)
 seen = []
 for i in np.argsort(best):
     if all(abs(np.log(Ps[i] / q)) > 0.08 for q in seen):
-        seen.append(Ps[i]); print(f'   P {Ps[i]:7.1f} сут: хи-квадрат {best[i]:.1f}')
+        seen.append(Ps[i]); print(f'   P {Ps[i]:7.1f} d: chi-square {best[i]:.1f}')
     if len(seen) == 4: break
 for P in (477.31, 504.82):
     c2, (Pb, eb, tb) = refine(C, ALL, JIT, P, 0.2, 0.0, span=0.002)
     c2b, _ = min((refine(C, ALL, JIT, P, e0, t0, span=0.002) for e0 in (0.2, 0.45) for t0 in np.linspace(0, P, 6, endpoint=False)), key=lambda z: z[0])
-    print(f'   при периоде ровно {P} сут лучший хи-квадрат {c2b:.1f}')
+    print(f'   with the period fixed at {P} d the best chi-square is {c2b:.1f}')
 np.savetxt('periodogram_C.txt', np.c_[Ps, best], fmt='%.3f', header='P_days chi2')
 
 def subset(D, name, idx, jit):
@@ -126,56 +138,56 @@ def subset(D, name, idx, jit):
     i = int(np.argmin(b)); c2r, orb = refine(D, idx, jit, *a[i])
     p, cov, _ = fit(D, idx, jit, orbits=[orb]); _, _, c2n = fit(D, idx, jit)
     pf, covf, c2f = fit(D, idx, jit, orbits=[OFF_C])
-    print(f'   {name}: проходов {len(idx)}; лучший период {orb[0]:.1f} сут, a0 {a0_of(p[7:]):.2f} мсд, выигрыш {c2n - c2r:.0f};'
-          f' с периодом Gaia a0 {a0_of(pf[7:]):.2f} ± {a0_err(pf, covf, slice(7, 11)):.2f}, выигрыш {c2n - c2f:.0f}')
+    print(f'   {name}: transits {len(idx)}; best period {orb[0]:.1f} d, a0 {a0_of(p[7:]):.2f} mas, gain {c2n - c2r:.0f};'
+          f' with the Gaia period a0 {a0_of(pf[7:]):.2f} ± {a0_err(pf, covf, slice(7, 11)):.2f}, gain {c2n - c2f:.0f}')
 
 print()
-print('3. Те же подгонки по частям данных C')
+print('3. The same fits on parts of the data of C')
 dang = np.abs(((C['TH'] - PA_D) + 90) % 180 - 90)
-subset(C, 'скан вдоль линии C-D (угол до 45°)', np.where(dang < 45)[0], JIT)
-subset(C, 'скан поперёк линии C-D (угол от 45°)', np.where(dang >= 45)[0], JIT)
+subset(C, 'scan along the line C-D (angle below 45°)', np.where(dang < 45)[0], JIT)
+subset(C, 'scan across the line C-D (angle from 45°)', np.where(dang >= 45)[0], JIT)
 h = np.median(C['T'])
-subset(C, 'первая половина по времени', np.where(C['T'] < h)[0], JIT)
-subset(C, 'вторая половина по времени', np.where(C['T'] >= h)[0], JIT)
+subset(C, 'first half in time', np.where(C['T'] < h)[0], JIT)
+subset(C, 'second half in time', np.where(C['T'] >= h)[0], JIT)
 
 print()
-print('4. Отложенная проверка: проходы, которые Gaia отбросила (смешанные), по орбите из принятых')
+print('4. Held-out check: the transits that Gaia rejected (blended), against the orbit from the accepted ones')
 Cx = load('data/ast_C.csv', only_used=False)
 held = np.where(~Cx['USED'])[0]; usedx = np.where(Cx['USED'])[0]
 pa, _, _ = fit(Cx, usedx, JIT, orbits=[OFF_C]); pn, _, _ = fit(Cx, usedx, JIT)
 r_orb = Cx['W'][held] - design(Cx, held, orbits=[OFF_C]) @ pa
 r_no = Cx['W'][held] - design(Cx, held) @ pn
-print(f'   отброшенных проходов {len(held)}; разброс остатков без орбиты {np.std(r_no):.2f} мсд, с орбитой {np.std(r_orb):.2f} мсд')
-print(f'   медиана модуля остатка: без орбиты {np.median(np.abs(r_no)):.2f}, с орбитой {np.median(np.abs(r_orb)):.2f} мсд')
+print(f'   rejected transits {len(held)}; scatter of the residuals without the orbit {np.std(r_no):.2f} mas, with the orbit {np.std(r_orb):.2f} mas')
+print(f'   median absolute residual: without the orbit {np.median(np.abs(r_no)):.2f}, with the orbit {np.median(np.abs(r_orb)):.2f} mas')
 
 print()
-print('5. Подделка от соседки: добавляем члены, привязанные к углу сканирования (2 и 3 гармоники)')
+print('5. A fake signal from the neighbour: terms tied to the scan angle are added (harmonics 2 and 3)')
 bh, ah = best_orbit(C, ALL, JIT, Ps, harm=True)
 i = int(np.argmin(bh)); c2h, orb = refine(C, ALL, JIT, *ah[i], harm=True)
 ph, covh, _ = fit(C, ALL, JIT, orbits=[orb], harm=True); _, _, c2hn = fit(C, ALL, JIT, harm=True)
-print(f'   лучший период {orb[0]:.1f} сут, a0 {a0_of(ph[11:]):.2f} мсд; выигрыш над «только гармоники» {c2hn - c2h:.0f}; гармоники сами дают {c2n - c2hn:.0f}')
+print(f'   best period {orb[0]:.1f} d, a0 {a0_of(ph[11:]):.2f} mas; gain over "harmonics only" {c2hn - c2h:.0f}; the harmonics alone give {c2n - c2hn:.0f}')
 
 print()
-print('6. Звезда D: видно ли у неё то же качание (так выглядела бы подделка из-за смешения света)')
+print('6. Star D: does it show the same wobble (a fake signal from blended light would look like this)')
 Dd = load('data/ast_D.csv'); iD = np.arange(len(Dd['W']))
 JD = jit_for(Dd, iD)
 pD, covD, c2Dn = fit(Dd, iD, JD); pDo, covDo, c2Do = fit(Dd, iD, JD, orbits=[OFF_C])
 bD, aD = best_orbit(Dd, iD, JD, Ps); iDm = int(np.argmin(bD))
-print(f'   D: проходов {len(iD)}, добавочный шум {JD:.2f} мсд; с периодом 477,31 a0 {a0_of(pDo[7:]):.2f} ± {a0_err(pDo, covDo, slice(7, 11)):.2f} мсд, выигрыш {c2Dn - c2Do:.1f} за 4 параметра')
-print(f'   лучший период у D {Ps[iDm]:.1f} сут, выигрыш {c2Dn - bD[iDm]:.1f}')
-# общие проходы C и D: связаны ли их отклонения
+print(f'   D: transits {len(iD)}, extra noise {JD:.2f} mas; with the period 477.31 a0 {a0_of(pDo[7:]):.2f} ± {a0_err(pDo, covDo, slice(7, 11)):.2f} mas, gain {c2Dn - c2Do:.1f} for 4 parameters')
+print(f'   best period of D {Ps[iDm]:.1f} d, gain {c2Dn - bD[iDm]:.1f}')
+# shared transits of C and D: are their deviations correlated
 common, ic, idd = np.intersect1d(C['TID'], Dd['TID'], return_indices=True)
 pc0, _, _ = fit(C, ALL, JIT)
 rc = (C['W'] - design(C, ALL) @ pc0)[ic]
 rd = (Dd['W'] - design(Dd, iD) @ pD)[idd]
 orbC = (design(C, ALL, orbits=[OFF_C]) @ p - design(C, ALL) @ p[:7])[ic]
-print(f'   общих проходов {len(common)}; связь отклонений C и D (без орбиты): r = {np.corrcoef(rc, rd)[0, 1]:+.2f}')
-print(f'   связь отклонений D с орбитой C: r = {np.corrcoef(orbC, rd)[0, 1]:+.2f} (подделка от смешения дала бы заметную отрицательную)')
+print(f'   shared transits {len(common)}; correlation of the deviations of C and D (without the orbit): r = {np.corrcoef(rc, rd)[0, 1]:+.2f}')
+print(f'   correlation of the deviations of D with the orbit of C: r = {np.corrcoef(orbC, rd)[0, 1]:+.2f} (a fake signal from blending would give a clearly negative one)')
 k = np.polyfit(orbC, rd, 1)[0]
-print(f'   отклонение D на 1 мсд качания C: {k:+.2f} мсд')
+print(f'   deviation of D per 1 mas of the wobble of C: {k:+.2f} mas')
 
 print()
-print('7. Ложная тревога: перемешиваем остатки модели без орбиты между проходами C, 200 раз')
+print('7. False alarm: the residuals of the model without an orbit are shuffled between the transits of C, 200 times')
 p0, _, _ = fit(C, ALL, JIT)
 resid = C['W'] - design(C, ALL) @ p0
 rng = np.random.default_rng(20261204); Wsave = C['W'].copy(); gains = []
@@ -185,19 +197,19 @@ for _ in range(200):
     _, _, cn = fit(C, ALL, JIT); b, _ = best_orbit(C, ALL, JIT, Pq, es=(0.0, 0.3), ntp=8)
     gains.append(cn - b.min())
 C['W'] = Wsave
-print(f'   настоящий выигрыш {c2n - best.min():.0f}; в перемешанных данных максимум {max(gains):.0f}, 99-й процентиль {np.percentile(gains, 99):.0f}')
+print(f'   real gain {c2n - best.min():.0f}; in shuffled data the maximum is {max(gains):.0f}, the 99th percentile {np.percentile(gains, 99):.0f}')
 
 print()
-print('8. Звезда A: не тот же ли это сбой (505 против 477 сут)')
+print('8. Star A: is this the same failure (505 against 477 d)')
 A = load('data/ast_A.csv'); iA = np.arange(len(A['W']))
 OFF_A_IN = (17.44683, 0.38928, 2.98653); OFF_A_OUT = (504.81964, 0.44237, -24.2138)
 JA = jit_for(A, iA, orbits=[OFF_A_IN, OFF_A_OUT])
 pA, covA, c2A = fit(A, iA, JA, orbits=[OFF_A_IN, OFF_A_OUT])
-print(f'   A: проходов {len(iA)}, шум {JA:.3f} мсд; внешняя орбита a0 {a0_of(pA[11:15]):.2f} мсд (Gaia 4,02), внутренняя {a0_of(pA[7:11]):.2f} (Gaia 0,39)')
+print(f'   A: transits {len(iA)}, noise {JA:.3f} mas; outer orbit a0 {a0_of(pA[11:15]):.2f} mas (Gaia 4.02), inner {a0_of(pA[7:11]):.2f} (Gaia 0.39)')
 for P in (477.31, 504.82):
     c2b = min(refine(A, iA, JA, P, e0, t0, extra=[OFF_A_IN], span=0.002)[0] for e0 in (0.2, 0.45) for t0 in np.linspace(0, P, 6, endpoint=False))
-    print(f'   у A при внешнем периоде ровно {P} сут лучший хи-квадрат {c2b:.1f}')
+    print(f'   for A with the outer period fixed at {P} d the best chi-square is {c2b:.1f}')
 bA, aA = best_orbit(A, iA, JA, Ps, extra=[OFF_A_IN], ntp=12); iAm = int(np.argmin(bA))
-print(f'   поиск внешнего периода у A заново: лучший {Ps[iAm]:.1f} сут')
-# совпадают ли моменты: фазы двух орбит на датах наблюдений
-print(f'   общих проходов A и C: {len(np.intersect1d(A["TID"], C["TID"]))} (номера разные, но времена близки: см. recheck/astrometry_out.txt, у 85 из 93 проходов C есть проход A в пределах 5,45 с)')
+print(f'   new search for the outer period of A: best {Ps[iAm]:.1f} d')
+# do the moments coincide: phases of the two orbits on the observation dates
+print(f'   shared transits of A and C: {len(np.intersect1d(A["TID"], C["TID"]))} (the numbers differ but the times are close: see recheck/astrometry_out.txt, 85 of 93 transits of C have a transit of A within 5.45 s)')

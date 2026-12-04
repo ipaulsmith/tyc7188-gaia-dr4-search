@@ -1,7 +1,7 @@
 # Exact versions this package was installed and tested with
 # (Python 3.12.13, macOS on Apple silicon, 4 December 2026).
 #
-# numpy, scipy and matplotlib are the versions named in README.md, "How to re-run".
+# numpy, scipy and matplotlib are the versions named in README.md, "Install".
 # The other lines are what they and pytest pull in. The list is the output of
 # `pip freeze` after:
 #     pip install numpy==1.26.4 scipy==1.13.0 matplotlib==3.9.4 pytest

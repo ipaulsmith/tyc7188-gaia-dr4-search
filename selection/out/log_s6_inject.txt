@@ -11,9 +11,9 @@
   "frac": 0.996
  },
  "plan_reject_reasons": {
-  "качество параллакса соседа": 23,
-  "движение не совпадает": 6,
-  "параллакс не совпадает": 31
+  "parallax quality of the neighbour": 23,
+  "proper motions do not match": 6,
+  "parallaxes do not match": 31
  },
  "by_sep_au": {
   "0-100": {

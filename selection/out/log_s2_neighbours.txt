@@ -1,2 +1,2 @@
-s2_cone: готово 2077/2077 кругов, на повтор 0 пачек, ошибок 0
+s2_cone: done 2077/2077 cones, 0 batches to retry, 0 errors
 {"primaries": 2077, "cones_answered": 2077, "cones_failed": 0, "primary_found_in_own_cone": 2077, "cones_with_other_sources": 1894, "other_sources_total": 111626}

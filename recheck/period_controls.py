@@ -1,4 +1,21 @@
-"""A period ranking under other choices of inner orbit/noise and reciprocal alias tests."""
+"""Period scan of the radial velocities of star A under six choices of inner orbit and noise.
+
+Question: does the peak near 500 d in the velocities of A depend on the inner orbit and
+the noise that are assumed, and are the peaks near 500, 53 and 46 d echoes of one another?
+
+Inputs: the velocities of A as loaded by velocity_a.py (../check3/data/rvs_A_double.csv
+and ../check3/data/rvs_A_single.csv). No file of its own.
+
+Steps:
+ 1. Grid of 3000 periods from 40 to 2500 d.
+ 2. For each of six settings of inner orbit and noise: remove the model without an outer
+    orbit, scan with sinusoids, print the four strongest peaks and the value near 505 d.
+ 3. First setting only: put the best sinusoid of each of the three strongest peaks on the
+    same dates without noise and print its response at 500, 52.63 and 46.1 d.
+
+Outputs: the printed report (saved as period_controls_out.txt).
+Run: cd recheck && python period_controls.py > period_controls_out.txt
+"""
 
 import numpy as np
 from scipy.signal import find_peaks

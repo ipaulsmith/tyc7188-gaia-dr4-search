@@ -1,24 +1,26 @@
-# Общие функции для добавочных проверок орбит TYC 7188-1606-1.
-# Написано заново 04.12.2026, чужие скрипты не импортируются.
-#
-# Источники модели:
-#  - положение вдоль скана: Gaia DR4, CU3, раздел 4.5.1.2 (уравнения наблюдений по проходам)
-#    https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html
-#    w = sin(theta)*dRA* + cos(theta)*dDec + parallax_factor_al*plx
-#  - поля отдельных положений: Gaia DR4 datamodel, epoch_astrometry
-#    https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
-#  - орбита в элементах Тиле-Иннеса (A, B, F, G), X = cos E - e, Y = sqrt(1-e^2) sin E:
-#    dRA* = B X + G Y, dDec = A X + F Y (Gaia DR4, CU4 NSS, орбитальные модели)
-#  - лучевая скорость: v = gamma + K [cos(nu+w) + e cos w]
+"""Shared functions for the extra orbit checks of TYC 7188-1606-1.
+
+Self-contained: no script outside this folder is imported.
+
+Sources of the model:
+ - position along the scan: Gaia DR4, CU3, section 4.5.1.2 (observation equations per transit)
+   https://gea.esac.esa.int/archive/documentation/GDR4/Data_processing/chap_cu3ast/sec_cu3ast_epoch_data/ssec_cu3ast_epoch_astrom.html
+   w = sin(theta)*dRA* + cos(theta)*dDec + parallax_factor_al*plx
+ - fields of the individual positions: Gaia DR4 datamodel, epoch_astrometry
+   https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+ - orbit in Thiele-Innes elements (A, B, F, G), X = cos E - e, Y = sqrt(1-e^2) sin E:
+   dRA* = B X + G Y, dDec = A X + F Y (Gaia DR4, CU4 NSS, orbital models)
+ - radial velocity: v = gamma + K [cos(nu+w) + e cos w]
+"""
 import csv, os, numpy as np
 csv.field_size_limit(10 ** 8)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                         # orbits_extra/
-BASE = os.path.dirname(ROOT)                         # gaia7_tyc7188/
+BASE = os.path.dirname(ROOT)                         # root of the package
 J2010_JD, J2017_5_JD = 2455197.5, 2457936.875
 
-# Каталожные решения Gaia DR4 (nss_multiple_orbits, nss_two_body_orbit), строки взяты из TAP 04.12
+# Catalogue solutions of Gaia DR4 (nss_multiple_orbits, nss_two_body_orbit), rows taken from the Gaia archive on 2026-12-04
 ORB_C = dict(P=477.30875471498297, e=0.21220822266161468, tp=217.90196842250472, w=57.66637796256846,
              a0=3.0354312539634623, a0_err=0.10180291, inc=74.74889269772973, inc_err=1.839207,
              plx=17.679585441051074, plx_err=0.09822956, P_err=1.5172883, e_err=0.053761583,
@@ -44,10 +46,10 @@ def barr(s):
 
 
 def load_ast(path, which='used'):
-    """Отдельные положения Gaia DR4 -> один замер на проход.
-    Замер прохода: взвешенное среднее по ПЗС AF1-AF9 (индексы 1..9; 0 = SM не берём).
-    which='used': только ПЗС с used_by_agis_al; 'all': все ПЗС с конечными значениями.
-    Ошибка прохода: max(формальная, разброс ПЗС / sqrt(n))."""
+    """Individual Gaia DR4 positions -> one measurement per transit.
+    Measurement of a transit: weighted mean over the CCDs AF1-AF9 (indices 1..9; 0 = SM is not used).
+    which='used': only CCDs with used_by_agis_al; 'all': all CCDs with finite values.
+    Error of a transit: max(formal error, scatter of the CCDs / sqrt(n))."""
     out = {k: [] for k in ('T', 'S', 'C', 'FW', 'W', 'E', 'MP', 'BL', 'NUSED', 'NCCD', 'TID', 'TPF', 'TAF', 'IPD', 'TH')}
     for r in csv.DictReader(open(path)):
         w, e = arr(r['centroid_pos_al']), arr(r['centroid_pos_error_al'])
@@ -61,7 +63,7 @@ def load_ast(path, which='used'):
         tb = (np.nanmean(t[k]) + float(r['obs_time_bary_corr'])) / 1e9 / 86400 + J2010_JD
         out['W'].append((w[k] * wt).sum() / wt.sum())
         out['E'].append(max(np.sqrt(1 / wt.sum()), np.std(w[k], ddof=1) / np.sqrt(k.sum())))
-        out['T'].append(tb - J2017_5_JD)                       # сутки от J2017.5, барицентрическое время
+        out['T'].append(tb - J2017_5_JD)                       # days from J2017.5, barycentric time
         ang = np.nanmean(th[k])
         out['S'].append(np.sin(ang)); out['C'].append(np.cos(ang)); out['TH'].append(np.degrees(ang))
         out['FW'].append(float(r['parallax_factor_al']))
@@ -88,7 +90,7 @@ def orbit_XY(t, P, e, tp):
 
 
 def orbit_cols(D, idx, P, e, tp):
-    """4 столбца орбиты для коэффициентов (A, B, F, G)."""
+    """4 orbit columns for the coefficients (A, B, F, G)."""
     X, Y = orbit_XY(D['T'][idx], P, e, tp)
     s, c = D['S'][idx], D['C'][idx]
     return np.c_[X * c, X * s, Y * c, Y * s]
@@ -126,7 +128,7 @@ def inc_from_ABFG(A, B, F, G):
 
 
 def jitter_for(M, y, err, dof_extra=0):
-    """Добавочный шум, при котором приведённый хи-квадрат = 1."""
+    """Extra noise at which the reduced chi-square equals 1."""
     lo, hi = 0.0, 20.0
     n, k = M.shape
     for _ in range(60):
@@ -153,9 +155,9 @@ def trial_list(Ps, es=(0.0, 0.2, 0.4, 0.6), ntp=16):
 
 
 class Scanner:
-    """Быстрый перебор орбит: столбцы орбиты проецируются за вычетом базовой модели один раз,
-    затем выигрыш хи-квадрата для любых данных считается одним матричным умножением.
-    Выигрыш = |Q^T y|^2, где Q: ортонормированный базис спроецированных столбцов орбиты."""
+    """Fast scan over trial orbits: the orbit columns are projected once, after removing the base model,
+    then the chi-square gain for any data is one matrix multiplication.
+    Gain = |Q^T y|^2, where Q is an orthonormal basis of the projected orbit columns."""
     def __init__(self, base_w, col_fn, trials):
         self.trials = trials
         Qb, _ = np.linalg.qr(base_w)
@@ -174,7 +176,7 @@ class Scanner:
         self.k = O.shape[1]
 
     def gains(self, yw):
-        """yw: (N,) или (N, S) взвешенные данные. Возвращает выигрыш (T,) или (T, S) и хи-квадрат базы."""
+        """yw: (N,) or (N, S) weighted data. Returns the gain (T,) or (T, S) and the chi-square of the base model."""
         one = yw.ndim == 1
         Y = yw[:, None] if one else yw
         Yr = Y - self.Qb @ (self.Qb.T @ Y)
@@ -204,7 +206,7 @@ def rv_f(t, P, e, tp, w):
 
 
 def rv_cols(t, P, e, tp):
-    """K*[cos(nu+w)+e cos w] = (K cos w)(cos nu + e) + (K sin w)(-sin nu): два линейных столбца."""
+    """K*[cos(nu+w)+e cos w] = (K cos w)(cos nu + e) + (K sin w)(-sin nu): two linear columns."""
     nu = nu_of(t, P, e, tp)
     return np.c_[np.cos(nu) + e, -np.sin(nu)]
 

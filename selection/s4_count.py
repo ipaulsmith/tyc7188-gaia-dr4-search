@@ -1,15 +1,24 @@
-"""Шаг 4б. Подсчёт тел в каждой группе.
+"""Step 4b. How many stars ("bodies") does each group count?
 
-Правило старого step_d.py (повторено дословно в bodies(..., mode="old")):
-  две орбиты трёх нужных типов = 3 тела; иначе любая орбита, затменная или
-  ускорение = 2 тела; иначе 1; плюс +1 за каждого партнёра nss_resolved_pair,
-  которого нет в списке группы.
-Режимы проверки (план, стр. 2, п. 3):
-  "old"      как было, группы по каждой главной отдельно (повторы возможны);
-  "dedup"    группы склеены по общим звёздам (связные компоненты), каждая один раз;
-  "noacc"    dedup + ускорение само по себе тело не добавляет;
-  "strict"   dedup + noacc + у главной OrbitalAlternativeMultiple вне strict_sample
-             вторая орбита не считается (3 -> 2 тела), если других решений нет.
+Question: how many stars are there in each candidate system, from the Gaia DR4
+records of its members?
+
+Counting rule, bodies(source, mode):
+  two orbits of the three wanted types = 3 bodies; otherwise any orbit, an eclipsing
+  binary or an acceleration solution = 2 bodies; otherwise 1; plus 1 for every
+  nss_resolved_pair partner that is not in the member list of the group.
+Modes:
+  "old"      one group per central star (a star can be in two groups);
+  "dedup"    groups joined through shared stars (connected components), each counted once;
+  "noacc"    dedup + an acceleration solution alone adds no body;
+  "strict"   dedup + noacc + a central star whose only solutions are OrbitalAlternativeMultiple
+             outside strict_sample: the second orbit is not counted (3 -> 2 bodies).
+The paper uses the main rule variant with mode "dedup".
+
+Inputs: out/t3_bound_<variant>.csv, out/t4_info.json.
+Outputs: out/t4_systems_<variant>_<mode>.csv (8 files; elbadry/dedup has the 244 systems),
+out/s4_summary.json.
+Run: python s4_count.py   (from selection/)
 """
 import csv, json, os, sys
 from collections import Counter
@@ -26,24 +35,24 @@ def bodies(sid, mode):
     if mode == "strict" and m:
         strict = {r["source_id"]: r["strict_sample"] for r in i.get("strict", [])}
         if all(r["solution_type"] == "OrbitalAlternativeMultiple" for r in m) and strict.get(sid) != "true":
-            why.append("вторая орбита вне strict_sample"); m = []
-            n, w2 = 2, "2 тела: OrbitalAlternativeMultiple (одна орбита)"
+            why.append("second orbit outside strict_sample"); m = []
+            n, w2 = 2, "2 bodies: OrbitalAlternativeMultiple (one orbit)"
             why.append(w2)
             return n, why, [(r["source_id_secondary"], r["solution_type"], r["separation"]) for r in i.get("rp", [])]
     n = 1
     if m:
-        n = 3; why.append("3 тела: " + "/".join(sorted({r["solution_type"] for r in m})))
+        n = 3; why.append("3 bodies: " + "/".join(sorted({r["solution_type"] for r in m})))
     else:
         t = i.get("two", []) + [r for r in i.get("multi", []) if r["solution_type"] not in TRI]
         if t:
-            n = 2; why.append("2 тела: " + "/".join(sorted({r["solution_type"] for r in t})))
+            n = 2; why.append("2 bodies: " + "/".join(sorted({r["solution_type"] for r in t})))
         elif i.get("ecl"):
-            n = 2; why.append("2 тела: затменная")
+            n = 2; why.append("2 bodies: eclipsing binary")
         elif i.get("acc"):
             if mode in ("noacc", "strict"):
-                why.append("ускорение не считаем")
+                why.append("acceleration not counted")
             else:
-                n = 2; why.append("2 тела: только ускорение " + i["acc"][0]["solution_type"])
+                n = 2; why.append("2 bodies: acceleration only " + i["acc"][0]["solution_type"])
     rp = [(r["source_id_secondary"], r["solution_type"], r["separation"]) for r in i.get("rp", [])]
     return n, why, rp
 
@@ -60,7 +69,7 @@ def count(variant, mode):
         for p in B:
             groups.setdefault(p["a_id"], {p["a_id"]}).add(p["b_id"])
         groups = [(a, mem) for a, mem in groups.items()]
-    else:  # связные компоненты по всем принятым парам
+    else:  # connected components over all accepted pairs
         par = {}
         def find(x):
             par.setdefault(x, x)
@@ -82,7 +91,7 @@ def count(variant, mode):
         for s in sorted(mem, key=lambda s: (s != a, s)):
             n, why, _ = bodies(s, mode); tot += n
             parts.append(f"{s}:{n}({';'.join(why)})")
-            if any("только ускорение" in w for w in why):
+            if any("acceleration only" in w for w in why):
                 accs += 1
         extra = sorted({r[0] for s in mem for r in bodies(s, mode)[2] if r[0] not in mem}) if mode != "old" else \
             [r[0] for s in mem for r in bodies(s, mode)[2] if r[0] not in mem]

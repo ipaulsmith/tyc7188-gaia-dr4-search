@@ -1,6 +1,17 @@
-"""Шаг 9. Итоговый список кандидатов (главный вариант правил crit.MAIN, режим dedup) с флагами качества
-для каждого члена. Флаги только помечают; отдельно счёт тел после чистки
-(без членов вне gaiadr4.gaia_source и с unreliable_astrometry = true)."""
+"""Step 9. The final list of candidate systems.
+
+Question: which stars make up each of the 244 candidate systems, how many stars does
+each member count for, and which members carry a quality warning?
+
+Main variant of the rule (crit.MAIN), mode "dedup". The flags only mark members; the
+count after cleaning (without members that are not in gaiadr4.gaia_source or that have
+unreliable_astrometry = true) is given in separate columns.
+
+Inputs: out/t4_systems_<main>_dedup.csv, out/t4_info.json; Gaia archive (or raw/).
+Outputs: out/candidates_final.csv (244 systems, 501 rows; candidates_final.csv in the
+package root is a copy), out/s9_summary.json.
+Run: python s9_candidates.py   (from selection/)
+"""
 import csv, json, math, os
 from collections import Counter
 from gtap import tap_many, OUT
@@ -43,8 +54,8 @@ for k, (r, listed, extra) in enumerate(groups, 1):
         n, why = (S4.bodies(s, "dedup")[:2]) if role != "resolved pair partner" else (1, [])
         n_noacc = S4.bodies(s, "noacc")[0] if role != "resolved pair partner" else 1
         basis = ("listed in nss_resolved_pair" if role == "resolved pair partner" else "two orbits" if n == 3 else
-                 "acceleration only" if any("только ускорение" in w for w in why) else
-                 "eclipsing binary" if any("затменная" in w for w in why) else "one orbit" if n == 2 else "single source")
+                 "acceleration only" if any("acceleration only" in w for w in why) else
+                 "eclipsing binary" if any("eclipsing binary" in w for w in why) else "one orbit" if n == 2 else "single source")
         tot_noacc += n_noacc
         sep_au = round(angsep(float(a["ra"]), float(a["dec"]), float(g["ra"]), float(g["dec"])) * 1000 / plx_a, 1) if g else ""
         flags = dict(in_gaia_source=int(g is not None),

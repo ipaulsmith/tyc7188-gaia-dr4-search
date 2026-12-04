@@ -1,23 +1,33 @@
-"""Шаг 5а. Для каждой главной звезды 17 маленьких кругов радиусом 12 500 а.е.:
-настоящее место и 16 сдвигов из PREREG.md (0,5° и 1,0°, 8 направлений).
-Только звёзды, похожие на главную по параллаксу и движению (фильтр на сервере
-шире правил отбора для соседей дальше 0,5″ от центра).
+"""Step 5a. Download of the star fields for the chance-alignment test.
 
-Отличие от PREREG.md: там было «поле 1° скачивается целиком»; такие запросы не
-укладываются в 60 с анонимного доступа к архиву, поэтому качаем только сами
-сдвинутые круги. Сдвиги, правила и подсчёт те же; изменилась проверка плотности
-(см. s5_shift.py)."""
+Question: which stars that look like each central star (similar parallax and proper
+motion) lie at its real place and at 16 shifted places on the sky?
+
+For every central star: 17 small cones of radius 12 500 au, the real place and the 16
+shifts of PREREG.md (0.5° and 1.0°, 8 directions). Only stars that resemble the central
+star in parallax and proper motion are fetched (the filter on the server is wider than
+the pair rule for neighbours beyond 0.5″ from the centre).
+
+Difference from PREREG.md: it said that the 1° field is downloaded whole; such queries do
+not fit into the 60 s of anonymous archive access, so only the shifted cones themselves
+are fetched. The shifts, the rule and the counting are the same; the density check
+changed (see s5_shift.py).
+
+Inputs: out/t1_primaries.csv; Gaia archive (or the saved answers in raw/).
+Outputs: out/t5_cones.csv, out/s5_fields_summary.json.
+Run: python s5_fields.py   (from selection/)
+"""
 import csv, json, math, os
 from gtap import OUT, tap_many, TapError
 from s2_neighbours import angsep, COLS
 
 SHIFTS = [(rho, pa) for rho in (0.5, 1.0) for pa in range(0, 360, 45)]
-PM_COEF_MAX = 0.63  # = 0.44 * 0.5^-0.5 (фильтр полный для соседей дальше 0,5″); с запасом для ×1.2 дальше 0,7″
-R_FACTOR = 12.5     # радиус круга в угл. сек = 12.5 * parallax (12 500 а.е.)
+PM_COEF_MAX = 0.63  # = 0.44 * 0.5^-0.5 (the filter is complete for neighbours beyond 0.5″); with a margin for ×1.2 beyond 0.7″
+R_FACTOR = 12.5     # cone radius in arcsec = 12.5 * parallax (12 500 au)
 
 
 def shifted(ra, dec, rho, pa):
-    """сдвиг на rho градусов по позиционному углу pa (по большому кругу)"""
+    """shift by rho degrees along the position angle pa (on a great circle)"""
     r0, d0, t, a = map(math.radians, (ra, dec, rho, pa))
     d1 = math.asin(math.sin(d0) * math.cos(t) + math.cos(d0) * math.sin(t) * math.cos(a))
     r1 = r0 + math.atan2(math.sin(a) * math.sin(t) * math.cos(d0), math.cos(t) - math.sin(d0) * math.sin(d1))
@@ -63,7 +73,7 @@ if __name__ == "__main__":
                 cs = centres(p)
                 found[p["source_id"]] = [(k, row) for row in rows for k, (a, d) in enumerate(cs)
                                          if angsep(a, d, float(row["ra"]), float(row["dec"])) <= r]
-        print(f"готово {len(found)}/{len(P)}, на повтор {len(nxt)} пачек, ошибок {len(errors)}", flush=True)
+        print(f"done {len(found)}/{len(P)}, {len(nxt)} batches to retry, {len(errors)} errors", flush=True)
         pending = nxt
     with open(os.path.join(OUT, "t5_cones.csv"), "w") as f:
         w = None

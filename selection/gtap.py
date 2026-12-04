@@ -1,14 +1,21 @@
-"""Чтение архива Gaia (TAP, синхронный GET, только чтение).
+"""Reader of the Gaia archive (TAP, synchronous GET requests, read only).
 
-Каждый ответ архива сохраняется в raw/<метка>_<sha16 запроса>.csv, каждый запрос
-пишется в out/queries.jsonl (текст, время UTC, число строк, sha256 ответа).
-Повторный запуск берёт ответы из raw/; с флагом окружения NEBO_FRESH=1 (или
-после удаления raw/) всё запрашивается заново.
+Question: what does the Gaia archive answer to this ADQL query?
+
+Every answer of the archive is saved as raw/<tag>_<first 16 hex digits of the sha256
+of the query text>.csv. Every real request is written to out/queries.jsonl (query text,
+UTC time, number of rows, sha256 of the answer). A second run reads the answers from
+raw/ and sends nothing. With the environment variable GAIA_FRESH=1 (or after raw/ is
+deleted) everything is asked again.
+
+Inputs: an ADQL query and a short tag for the file name.
+Outputs: rows as a list of dicts; files in raw/; lines in out/queries.jsonl.
+The other scripts import this module; it is not run on its own.
 """
 import csv, io, json, os, time, hashlib, datetime, threading, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 _LOCK = threading.Lock()
-# не больше 4 запросов к архиву одновременно
+# at most 4 requests to the archive at the same time
 THREADS = 4
 
 URL = "https://gea.esac.esa.int/tap-server/tap/sync"
@@ -16,10 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
 OUT = os.path.join(HERE, "out")
 LOG = os.path.join(OUT, "queries.jsonl")
-# Лимиты анонимного доступа: 60 с на синхронный запрос, 50 000 строк
+# Limits of anonymous access: 60 s per synchronous request, 50 000 rows
 # (https://www.cosmos.esa.int/web/gaia-users/archive/collaborate#GaiaArchiveUserQuotas)
 ROW_LIMIT = 50000
-FRESH = os.environ.get("NEBO_FRESH") == "1"
+FRESH = os.environ.get("GAIA_FRESH") == "1"
 os.makedirs(RAW, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 
 
@@ -35,14 +42,14 @@ def _fetch(q, tries=5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "research-client/1.0"})
             return urllib.request.urlopen(req, timeout=600).read().decode()
-        except Exception as e:  # сеть, 5xx, ошибка ADQL
+        except Exception as e:  # network, 5xx, ADQL error
             err = e
             time.sleep(5 * (i + 1))
     raise TapError(f"{err}")
 
 
 def tap(q, tag, expect_cols=None, tries=5):
-    """Вернуть список строк (dict). Ответ кешируется по sha256 текста запроса."""
+    """Return a list of rows (dicts). The answer is cached by the sha256 of the query text."""
     h = hashlib.sha256(q.encode()).hexdigest()
     fn = os.path.join(RAW, f"{tag}_{h[:16]}.csv")
     if os.path.exists(fn) and not FRESH:
@@ -51,19 +58,19 @@ def tap(q, tag, expect_cols=None, tries=5):
     else:
         text = _fetch(q, tries)
         if not text.strip() or text.lstrip().startswith("<"):
-            raise TapError("ответ не CSV: " + text[:200])
+            raise TapError("answer is not CSV: " + text[:200])
         with open(fn, "w") as f:
             f.write(text)
         src = "archive"
     rows = list(csv.DictReader(io.StringIO(text)))
     if len(rows) >= ROW_LIMIT:
-        raise TapError(f"ответ упёрся в лимит {ROW_LIMIT} строк: {fn}")
+        raise TapError(f"answer hit the limit of {ROW_LIMIT} rows: {fn}")
     if expect_cols:
         hdr = text.splitlines()[0].split(",")
         miss = [c for c in expect_cols if c not in hdr]
         if miss:
-            raise TapError(f"нет колонок {miss} в ответе {fn}")
-    if src == "cache":  # в журнал только настоящие обращения к архиву, повтор из кэша его не меняет
+            raise TapError(f"columns {miss} missing in answer {fn}")
+    if src == "cache":  # only real requests to the archive go to the log; a re-run from the cache does not change it
         return rows
     with _LOCK, open(LOG, "a") as f:
         f.write(json.dumps(dict(
@@ -78,7 +85,7 @@ def fnum(x):
 
 
 def tap_many(jobs, threads=THREADS):
-    """jobs: список (query, tag, kwargs). Возвращает список результатов или исключений, в том же порядке."""
+    """jobs: list of (query, tag, kwargs). Returns a list of results or exceptions, in the same order."""
     def one(j):
         q, tag, kw = j
         try:

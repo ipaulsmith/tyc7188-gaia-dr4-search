@@ -1,9 +1,17 @@
-# Проверки орбит по отдельным положениям Gaia DR4.
-#  1. Пересчёт орбит C (477 сут), A (505 сут) и контроль D.
-#  2. Ложные тревоги: поиск периода по той же сетке в данных без длинной орбиты, 4 модели шума.
-#  3. Устойчивость: выкидывание кусков по времени и по углу скана, другой шум, другие члены модели.
-#  4. Отложенные замеры: подгонка по части, предсказание остальных (C, A, контроль D).
-# Запуск: из orbits_extra/: python scripts/e1_astrometry.py > out/e1_astrometry.txt
+"""Checks of the orbits from the individual Gaia DR4 positions.
+
+Question: do the orbits of C (477 d) and of A (505 d) come out again when they are fitted
+from the single-transit positions, and how often would noise alone give such a signal?
+
+ 1. New fit of the orbits of C (477 d) and A (505 d), with D as a control.
+ 2. False alarms: period search on the same grid in data without the long orbit, 4 noise models.
+ 3. Stability: parts of the data left out by time and by scan angle, other noise, other model terms.
+ 4. Held-out measurements: fit on a part, prediction of the rest (C, A, control D).
+
+Inputs: ../check2/data/ast_C.csv, ast_D.csv, ast_A.csv (read through common.py).
+Outputs: the printed report (saved as out/e1_astrometry.txt).
+Run: from orbits_extra/: python scripts/e1_astrometry.py > out/e1_astrometry.txt
+"""
 import numpy as np
 from scipy.optimize import minimize
 from scipy.stats import chi2 as chi2dist
@@ -11,11 +19,11 @@ from common import *
 
 RNG = np.random.default_rng(20261204)
 NSIM = 4000
-PA_CD = 95.13                                   # направление C -> D на небе, градусы
+PA_CD = 95.13                                   # direction C -> D on the sky, degrees
 
 C = load_ast(f'{BASE}/check2/data/ast_C.csv'); D = load_ast(f'{BASE}/check2/data/ast_D.csv'); A = load_ast(f'{BASE}/check2/data/ast_A.csv')
 STAR = dict(C=dict(D=C, acc=True, inner=None, orb=ORB_C),
-            D=dict(D=D, acc=True, inner=None, orb=ORB_C),          # у D проверяем орбиту C
+            D=dict(D=D, acc=True, inner=None, orb=ORB_C),          # for D the orbit of C is tested
             A=dict(D=A, acc=False, inner=ORB_A_IN, orb=ORB_A_OUT))
 SPAN = np.ptp(C['T'])
 PS = period_grid(30, 2500, SPAN, 5)
@@ -70,7 +78,7 @@ def top_peaks(g, n=4, sep=0.08):
 
 
 print('=' * 100)
-print('1. Пересчёт орбит по отдельным положениям (один замер на проход, ПЗС AF1-AF9 с used_by_agis_al)')
+print('1. New fit of the orbits from the individual positions (one measurement per transit, CCDs AF1-AF9 with used_by_agis_al)')
 FIT = {}
 for nm in 'CAD':
     s = STAR[nm]; Dd = s['D']; idx = np.arange(len(Dd['W'])); o = s['orb']
@@ -82,21 +90,21 @@ for nm in 'CAD':
     nb = M.shape[1] - 4
     a0 = a0_from_ABFG(*p[nb:]); inc = inc_from_ABFG(*p[nb:])
     FIT[nm] = dict(idx=idx, sig=sig, j=j, p=p, cov=cov, nb=nb)
-    lab = {'C': 'C, орбита 477,31 сут', 'A': 'A, внешняя орбита 504,82 сут (внутренняя 17,45 в базе)', 'D': 'D, форма орбиты C (контроль)'}[nm]
-    print(f'  {lab}: проходов {len(idx)}, добавочный шум {j:.3f} мсд; параллакс {p[4]:.3f}; '
-          f'полуось {a0:.3f} ± {a0_err(p, cov, slice(nb, nb + 4)):.3f} мсд, наклон {inc:.1f}°; хи-квадрат без орбиты {c2n:.1f}, с орбитой {c2o:.1f}')
-print(f'  Gaia: C полуось {ORB_C["a0"]:.3f} ± {ORB_C["a0_err"]:.3f}, наклон {ORB_C["inc"]:.1f} ± {ORB_C["inc_err"]:.1f}; A полуось {ORB_A_OUT["a0"]:.3f}, наклон {ORB_A_OUT["inc"]:.1f}')
+    lab = {'C': 'C, orbit 477.31 d', 'A': 'A, outer orbit 504.82 d (inner 17.45 in the base model)', 'D': 'D, shape of the orbit of C (control)'}[nm]
+    print(f'  {lab}: transits {len(idx)}, extra noise {j:.3f} mas; parallax {p[4]:.3f}; '
+          f'semi-major axis {a0:.3f} ± {a0_err(p, cov, slice(nb, nb + 4)):.3f} mas, inclination {inc:.1f}°; chi-square without the orbit {c2n:.1f}, with the orbit {c2o:.1f}')
+print(f'  Gaia: C semi-major axis {ORB_C["a0"]:.3f} ± {ORB_C["a0_err"]:.3f}, inclination {ORB_C["inc"]:.1f} ± {ORB_C["inc_err"]:.1f}; A semi-major axis {ORB_A_OUT["a0"]:.3f}, inclination {ORB_A_OUT["inc"]:.1f}')
 
 print()
 print('=' * 100)
-print(f'2. Ложные тревоги. Сетка: {len(PS)} периодов от 30 до 2500 сут (шаг по частоте 1/(5·охват)), e = 0, 0,2, 0,4, 0,6,')
-print(f'   16 моментов периастра: всего {len(TRIALS)} пробных орбит. Одна и та же сетка для настоящих данных и для каждой имитации.')
-print('   Мерило: доля хи-квадрата, которую убирает лучшая орбита (R = выигрыш / хи-квадрат без орбиты). Не зависит от выбора шума.')
-print('   Модели шума без длинной орбиты:')
-print('     g  : нормальный шум с ошибками прохода и добавочным шумом;')
-print('     p  : остатки модели С орбитой, перемешанные между проходами;')
-print('     s1 : те же остатки, знак меняется целыми группами проходов (разрыв больше 1 сут), порядок сохранён;')
-print('     s7 : то же, группы с разрывом больше 7 сут.')
+print(f'2. False alarms. Grid: {len(PS)} periods from 30 to 2500 d (frequency step 1/(5·time span)), e = 0, 0.2, 0.4, 0.6,')
+print(f'   16 times of periastron: {len(TRIALS)} trial orbits in all. The same grid for the real data and for every simulation.')
+print('   Measure: the share of chi-square removed by the best orbit (R = gain / chi-square without the orbit). It does not depend on the choice of noise.')
+print('   Noise models without the long orbit:')
+print('     g  : normal noise with the transit errors and the extra noise;')
+print('     p  : residuals of the model WITH the orbit, shuffled between transits;')
+print('     s1 : the same residuals, the sign is flipped for whole groups of transits (gap longer than 1 d), order kept;')
+print('     s7 : the same, groups with a gap longer than 7 d.')
 SIMRES = {}
 for nm in 'CAD':
     s = STAR[nm]; F = FIT[nm]; Dd = s['D']; idx = F['idx']; sig = F['sig']
@@ -104,7 +112,7 @@ for nm in 'CAD':
     g_real, c2b = sc.gains(Dd['W'] / sig)
     peaks, Pu, Gu = top_peaks(g_real)
     R_real = g_real.max() / c2b
-    # остатки модели с каталожной орбитой (для D: с орбитой C, она почти ничего не убирает)
+    # residuals of the model with the catalogue orbit (for D: with the orbit of C, which removes almost nothing)
     res_w = (Dd['W'] - model(s, idx, s['orb']) @ F['p']) / sig
     g1 = groups_by_gap(Dd['T'], 1.0); g7 = groups_by_gap(Dd['T'], 7.0)
     stats = {}
@@ -123,26 +131,26 @@ for nm in 'CAD':
         stats[mode] = (Rmax, Gmax)
     SIMRES[nm] = stats
     print()
-    print(f'  {nm}: лучшие периоды в настоящих данных: ' + '; '.join(f'{P:.1f} сут (выигрыш {G:.1f})' for P, G in peaks))
-    print(f'     настоящие данные: R = {R_real:.3f}, выигрыш {g_real.max():.1f} при хи-квадрате без орбиты {c2b:.1f}; групп >1 сут {g1.max() + 1}, >7 сут {g7.max() + 1}')
+    print(f'  {nm}: best periods in the real data: ' + '; '.join(f'{P:.1f} d (gain {G:.1f})' for P, G in peaks))
+    print(f'     real data: R = {R_real:.3f}, gain {g_real.max():.1f} at a chi-square without the orbit of {c2b:.1f}; groups >1 d {g1.max() + 1}, >7 d {g7.max() + 1}')
     for mode in ('g', 'p', 's1', 's7'):
         Rm, Gm = stats[mode]
         n_ex = int((Rm >= R_real).sum())
         ub = 3.0 / NSIM if n_ex == 0 else None
-        txt = f'{n_ex} из {NSIM}' + (f' (верхняя граница 95 %: {100 * ub:.3f} %)' if ub else f' ({100 * n_ex / NSIM:.2f} %)')
-        print(f'     {mode:3s}: R в имитациях медиана {np.median(Rm):.3f}, 99-й процентиль {np.percentile(Rm, 99):.3f}, максимум {Rm.max():.3f}; '
-              f'не меньше настоящего: {txt}')
-    # хвост для гауссова шума: P(max < x) = F_chi2_4(x)^Neff
+        txt = f'{n_ex} of {NSIM}' + (f' (95 % upper limit: {100 * ub:.3f} %)' if ub else f' ({100 * n_ex / NSIM:.2f} %)')
+        print(f'     {mode:3s}: R in simulations: median {np.median(Rm):.3f}, 99th percentile {np.percentile(Rm, 99):.3f}, maximum {Rm.max():.3f}; '
+              f'not below the real one: {txt}')
+    # tail for Gaussian noise: P(max < x) = F_chi2_4(x)^Neff
     Gm = stats['g'][1]
     q = np.linspace(0.5, 0.99, 50)
     xs = np.quantile(Gm, q)
     neff = np.median(np.log(q) / np.log(chi2dist.cdf(xs, 4)))
     fap = neff * chi2dist.sf(g_real.max(), 4)
-    print(f'     хвост нормального шума: число независимых проб около {neff:.0f}; вероятность выигрыша {g_real.max():.0f} случайно ~ {fap:.1e}')
+    print(f'     tail of normal noise: number of independent trials about {neff:.0f}; probability of a gain of {g_real.max():.0f} by chance ~ {fap:.1e}')
 
 print()
 print('=' * 100)
-print('3. Устойчивость периода и размера орбиты при выкидывании кусков данных и других допущениях')
+print('3. Stability of the period and of the orbit size when parts of the data are left out and under other assumptions')
 
 
 def best_free(s, idx, sig, Pwin):
@@ -150,7 +158,7 @@ def best_free(s, idx, sig, Pwin):
                  lambda P, e, tp: orbit_cols(s['D'], idx, P, e, tp) / sig[idx][:, None], TRIALS)
     g, c2b = sc.gains(s['D']['W'][idx] / sig[idx])
     k = int(np.argmax(g)); P0, e0, tp0 = TRIALS[k]
-    # лучший пик в окне вокруг ожидаемого периода
+    # best peak in a window around the expected period
     mask = np.array([Pwin[0] < tr[0] < Pwin[1] for tr in TRIALS])
     kw = int(np.argmax(np.where(mask, g, -1)))
     r = refine(s, idx, sig[idx], *TRIALS[kw])
@@ -166,51 +174,51 @@ def fixed_shape(s, idx, sig):
 
 for nm, Pwin in (('C', (380, 600)), ('A', (400, 640))):
     s = STAR[nm]; F = FIT[nm]; Dd = s['D']; idx0 = F['idx']; sig = F['sig']
-    print(f'  {nm}: (глобальный лучший период по всей сетке | период в окне {Pwin[0]}-{Pwin[1]} сут после уточнения | полуось при каталожной форме)')
+    print(f'  {nm}: (global best period over the whole grid | period in the window {Pwin[0]}-{Pwin[1]} d after refinement | semi-major axis with the catalogue shape)')
     rows = []
     order = np.argsort(Dd['T'][idx0]); blocks = np.array_split(idx0[order], 6)
-    rows.append(('все проходы', idx0))
+    rows.append(('all transits', idx0))
     for b, blk in enumerate(blocks):
-        rows.append((f'без куска {b + 1} из 6 по времени ({Dd["T"][blk].min() / 365.25 + 2017.5:.2f}-{Dd["T"][blk].max() / 365.25 + 2017.5:.2f})',
+        rows.append((f'without block {b + 1} of 6 in time ({Dd["T"][blk].min() / 365.25 + 2017.5:.2f}-{Dd["T"][blk].max() / 365.25 + 2017.5:.2f})',
                      np.setdiff1d(idx0, blk)))
-    rows.append(('первая половина по времени', idx0[Dd['T'][idx0] < np.median(Dd['T'][idx0])]))
-    rows.append(('вторая половина по времени', idx0[Dd['T'][idx0] >= np.median(Dd['T'][idx0])]))
+    rows.append(('first half in time', idx0[Dd['T'][idx0] < np.median(Dd['T'][idx0])]))
+    rows.append(('second half in time', idx0[Dd['T'][idx0] >= np.median(Dd['T'][idx0])]))
     dang = np.abs(((Dd['TH'][idx0] - PA_CD) + 90) % 180 - 90)
-    rows.append(('скан вдоль линии C-D (угол < 45°)', idx0[dang < 45]))
-    rows.append(('скан поперёк линии C-D (угол ≥ 45°)', idx0[dang >= 45]))
+    rows.append(('scan along the line C-D (angle < 45°)', idx0[dang < 45]))
+    rows.append(('scan across the line C-D (angle ≥ 45°)', idx0[dang >= 45]))
     for q in range(4):
         lo = q * 45
-        rows.append((f'без сектора угла скана {lo}-{lo + 45}° (по модулю 180)', idx0[~((Dd['TH'][idx0] % 180 >= lo) & (Dd['TH'][idx0] % 180 < lo + 45))]))
+        rows.append((f'without the scan-angle sector {lo}-{lo + 45}° (modulo 180)', idx0[~((Dd['TH'][idx0] % 180 >= lo) & (Dd['TH'][idx0] % 180 < lo + 45))]))
     for lab, ii in rows:
         r = best_free(s, ii, sig, Pwin); a0f, a0fe = fixed_shape(s, ii, sig)
-        print(f'     {lab:58s} n={len(ii):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} сут, e {r["e"]:.2f}, полуось {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} мсд')
-    # другой шум
+        print(f'     {lab:58s} n={len(ii):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} d, e {r["e"]:.2f}, semi-major axis {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} mas')
+    # other noise
     for jj in (0.0, F['j'] * 2):
         sg = np.sqrt(Dd['E'] ** 2 + jj ** 2)
         r = best_free(s, idx0, sg, Pwin); a0f, a0fe = fixed_shape(s, idx0, sg)
-        print(f'     {"добавочный шум " + f"{jj:.2f} мсд вместо {F["j"]:.2f}":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} сут, e {r["e"]:.2f}, полуось {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} мсд')
+        print(f'     {"extra noise " + f"{jj:.2f} mas instead of {F["j"]:.2f}":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} d, e {r["e"]:.2f}, semi-major axis {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} mas')
     sg = np.sqrt(Dd['E'] ** 2 + F['j'] ** 2)
     if nm == 'C':
         s2 = dict(s); s2['acc'] = False
         r = best_free(s2, idx0, sg, Pwin)
-        print(f'     {"без члена ускорения":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} сут, e {r["e"]:.2f}, полуось {r["a0"]:.2f} |')
+        print(f'     {"without the acceleration term":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} d, e {r["e"]:.2f}, semi-major axis {r["a0"]:.2f} |')
     else:
         s2 = dict(s); s2['acc'] = True
         r = best_free(s2, idx0, sg, Pwin)
-        print(f'     {"с членом ускорения":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} сут, e {r["e"]:.2f}, полуось {r["a0"]:.2f} |')
-    # все ПЗС, включая не принятые AGIS (те же проходы)
+        print(f'     {"with the acceleration term":58s} n={len(idx0):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} d, e {r["e"]:.2f}, semi-major axis {r["a0"]:.2f} |')
+    # all CCDs, including those not accepted by AGIS (the same transits)
     Dx = load_ast(f'{BASE}/check2/data/ast_{nm}.csv', 'all')
     tid_ok = np.isin(Dx['TID'], Dd['TID'])
     sx = dict(s); sx['D'] = Dx; ix = np.where(tid_ok)[0]
     Mx = model(sx, ix, s['orb']); jx = jitter_for(Mx, Dx['W'][ix], Dx['E'][ix]); sgx = np.sqrt(Dx['E'] ** 2 + jx ** 2)
     r = best_free(sx, ix, sgx, Pwin); a0f, a0fe = fixed_shape(sx, ix, sgx)
-    print(f'     {"те же проходы, все ПЗС (и не принятые AGIS)":58s} n={len(ix):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} сут, e {r["e"]:.2f}, полуось {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} мсд')
+    print(f'     {"same transits, all CCDs (also those AGIS did not accept)":58s} n={len(ix):3d} | {r["Pglob"]:7.1f} | {r["Pw"]:6.1f} d, e {r["e"]:.2f}, semi-major axis {r["a0"]:.2f} | {a0f:.2f} ± {a0fe:.2f} mas')
 
 print()
 print('=' * 100)
-print('4. Отложенные замеры: подгонка по части данных, предсказание остальных')
-print('   Мерило: средний квадрат ошибки предсказания в мсд (взвешенный) и «лишняя» ошибка сверх шума sqrt(<r²> - <σ²>).')
-print('   «Строго»: период и форма орбиты заново ищутся только по обучающей части (вся сетка 30-2500 сут), без каталога Gaia.')
+print('4. Held-out measurements: fit on a part of the data, prediction of the rest')
+print('   Measure: root mean square of the prediction error in mas (weighted) and the "excess" error above the noise sqrt(<r²> - <σ²>).')
+print('   "Strict": the period and the shape of the orbit are searched again from the training part only (the whole grid 30-2500 d), without the Gaia catalogue.')
 
 
 def predict(s, tr, te, sig, orb):
@@ -237,18 +245,18 @@ def strict_orbit(s, tr, sig):
 for nm in 'CAD':
     s = STAR[nm]; F = FIT[nm]; Dd = s['D']; idx = F['idx']; sig = F['sig']
     order = idx[np.argsort(Dd['T'][idx])]
-    splits = [('последние 30 % по времени', order[:int(0.7 * len(order))], order[int(0.7 * len(order)):]),
-              ('первые 30 % по времени', order[int(0.3 * len(order)):], order[:int(0.3 * len(order))])]
+    splits = [('last 30 % in time', order[:int(0.7 * len(order))], order[int(0.7 * len(order)):]),
+              ('first 30 % in time', order[int(0.3 * len(order)):], order[:int(0.3 * len(order))])]
     folds = np.array_split(order, 5)
     for k, fo in enumerate(folds):
-        splits.append((f'кусок {k + 1} из 5 по времени', np.setdiff1d(idx, fo), fo))
+        splits.append((f'block {k + 1} of 5 in time', np.setdiff1d(idx, fo), fo))
     tot = {'no': [], 'cat': [], 'strict': []}
-    print(f'  {nm} ({"орбита C на D: контроль" if nm == "D" else "своя орбита"}):')
+    print(f'  {nm} ({"orbit of C on D: control" if nm == "D" else "its own orbit"}):')
     for lab, tr, te in splits:
         r0 = predict(s, tr, te, sig, None); r1 = predict(s, tr, te, sig, s['orb'])
         so = strict_orbit(s, tr, sig); r2 = predict(s, tr, te, sig, so)
         tot['no'].append(r0); tot['cat'].append(r1); tot['strict'].append(r2)
-        print(f'     {lab:28s} (отложено {len(te):2d}): без орбиты {r0[0]:6.3f} (лишняя {r0[1]:.3f}); форма Gaia {r1[0]:6.3f} ({r1[1]:.3f}); '
-              f'строго {r2[0]:6.3f} ({r2[1]:.3f}), найден период {so["P"]:.1f} сут')
+        print(f'     {lab:28s} (held out {len(te):2d}): without the orbit {r0[0]:6.3f} (excess {r0[1]:.3f}); Gaia shape {r1[0]:6.3f} ({r1[1]:.3f}); '
+              f'strict {r2[0]:6.3f} ({r2[1]:.3f}), period found {so["P"]:.1f} d')
     m = {k: np.sqrt(np.mean([x[0] ** 2 for x in v[2:]])) for k, v in tot.items()}
-    print(f'     итог по 5 кускам: без орбиты {m["no"]:.3f} мсд; с формой Gaia {m["cat"]:.3f}; строго {m["strict"]:.3f}')
+    print(f'     total over 5 blocks: without the orbit {m["no"]:.3f} mas; with the Gaia shape {m["cat"]:.3f}; strict {m["strict"]:.3f}')

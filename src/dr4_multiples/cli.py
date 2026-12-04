@@ -16,17 +16,17 @@ def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="dr4-multiples",
         description="Check, re-run and query the Gaia DR4 search for systems of four or more stars "
-                    "(published package, version 1).")
+                    "(the package of the paper).")
     p.add_argument("--version", action="version", version=f"dr4-multiples {__version__}")
-    p.add_argument("--root", help="folder of the published package (default: found from the current folder)")
+    p.add_argument("--root", help="folder of the repository (default: found from the current folder)")
     sub = p.add_subparsers(dest="command", required=True, metavar="{check,reproduce,system}")
 
     sub.add_parser("check", help="compare the numbers of the paper with the output files",
                    description="Runs check_paper_numbers.py and returns its exit code.")
 
-    r = sub.add_parser("reproduce", help="re-run the published commands in a temporary copy and compare outputs",
-                       description="Copies the published files to a temporary folder, runs there the commands of the "
-                                   "README section 'How to re-run', compares every file they write with the "
+    r = sub.add_parser("reproduce", help="re-run the commands of the paper in a temporary copy and compare outputs",
+                       description="Copies the files listed in SHA256SUMS to a temporary folder, runs there the commands of the "
+                                   "README section 'Reproduce the paper step by step', compares every file they write with the "
                                    "committed one, then runs the number check. Nothing is written to the repository.")
     r.add_argument("--part", action="append", choices=_parts(), metavar="PART",
                    help="run one part only; may be given more than once. Parts: " + ", ".join(_parts()))

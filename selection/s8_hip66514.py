@@ -1,5 +1,14 @@
-"""Шаг 8. Спорный пример HIP 66514 (план, стр. 3): известна как пятерная (каталог
-кратных звёзд Токовинина, MSC), старая программа насчитала шесть тел."""
+"""Step 8. A known test case: HIP 66514.
+
+Question: what does the counting rule give for HIP 66514, which the Multiple Star
+Catalog of Tokovinin lists as a system of five stars? (The first version of the count
+gave six.)
+
+Inputs: Gaia archive (or raw/): its rows in nss_multiple_orbits and in the validation
+table of OrbitalAlternative solutions; out/t4_systems_*.csv.
+Outputs: out/s8_summary.json (the count in every variant and mode).
+Run: python s8_hip66514.py   (from selection/)
+"""
 import csv, json, os
 from gtap import tap, OUT
 

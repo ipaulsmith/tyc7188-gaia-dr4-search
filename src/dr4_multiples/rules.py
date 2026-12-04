@@ -79,9 +79,9 @@ def count_basis(role: str, n: int, why: list) -> str:
         return "listed in nss_resolved_pair"
     if n == 3:
         return "two orbits"
-    if any("только ускорение" in w for w in why):
+    if any("acceleration only" in w for w in why):
         return "acceleration only"
-    if any("затменная" in w for w in why):
+    if any("eclipsing binary" in w for w in why):
         return "eclipsing binary"
     if n == 2:
         return "one orbit"

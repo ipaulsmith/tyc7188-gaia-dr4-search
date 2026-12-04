@@ -24,7 +24,7 @@
   "home_without_members": 73,
   "shifted_mean_per_shift": 17.6875,
   "ratio_home_to_shifted": 4.127,
-  "note": "суммы по всем 2077 главным, круги 12 500 а.е."
+  "note": "sums over all 2077 central stars, cones of 12 500 au"
  },
  "shifts": [
   {
@@ -254,7 +254,7 @@
   "fraction_chance_with_ge3_bodies": 0.0,
   "expected_ge3_from_one_triple_companion": 0.0,
   "expected_ge3_from_pair_plus_single": 0.0,
-  "note": "≥3 тел ближе 6450 а.е.: либо один случайный попутчик сам из ≥3 тел, либо двойной + ещё один"
+  "note": "≥3 bodies within 6450 au: either one chance companion that is itself ≥3 bodies, or a double one plus one more"
  },
  "variants_real_positions": {
   "base": {

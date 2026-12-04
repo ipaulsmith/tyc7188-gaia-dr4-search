@@ -1,3 +1,3 @@
-готово 2073/2077, на повтор 2 пачек, ошибок 0
-готово 2077/2077, на повтор 0 пачек, ошибок 0
+done 2073/2077, 2 batches to retry, 0 errors
+done 2077/2077, 0 batches to retry, 0 errors
 {"primaries": 2077, "answered": 2077, "failed": 0, "rows": 2683}

@@ -1,4 +1,29 @@
-"""Independent transit reduction, orbit fits, signed test on D and block null on C."""
+"""Independent re-fit of the orbits of C and A from the single-transit positions of Gaia DR4.
+
+Question: does a second, separately written reduction of the same transits give the same
+orbits of C (477 d) and A (505 d), and does star D or noise imitate the orbit of C?
+
+Inputs: ../check2/data/ast_C.csv, ast_D.csv, ast_A.csv (Gaia DR4 epoch astrometry) and
+../check2/periodogram_C.txt (written by check2/check2_epoch_fit.py). The catalogue orbits
+and the extra noise per transit are written below.
+
+Steps:
+ 1. Read the transits: one weighted mean per transit over the CCDs AF1-AF9 that Gaia used.
+    Count the transits used and the transits Gaia did not use, for C, D and A.
+ 2. C: fit the catalogue orbit shape, then fit period, eccentricity and time of periastron
+    freely, then hold the period at 477.31 d and at 504.82 d.
+ 3. C: free fit with scan-angle terms (harmonics 2 and 3), free fits on the two halves in
+    time, and the five deepest minima of the check2 periodogram.
+ 4. A: the same as step 2, with the inner 17.4 d orbit kept in the model.
+ 5. Compare the transit times of C and A.
+ 6. D: fit the size of the wobble of C, taken as a fixed template, to the transits of D.
+ 7. Sign-flip test for C: residual signs flipped by groups of transits (gaps of 1 d and of
+    7 d), 499 sets each, every set searched on the same grid of trial orbits as the data.
+
+Outputs: the printed report (saved as astrometry_out.txt). The other scripts of this folder
+import read, base, orbit, ls, groups and the constants from this file.
+Run: cd recheck && python astrometry.py > astrometry_out.txt
+"""
 
 import csv
 from pathlib import Path

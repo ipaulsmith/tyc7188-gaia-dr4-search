@@ -12,7 +12,7 @@
   "ids": [],
   "expected_in_114arcsec": 0.0,
   "with_look_elsewhere_2077": 0.0,
-  "note": "только звёзды с движением как у A; для числа на весь поиск см. s5"
+  "note": "only stars with a proper motion like that of A; for the number over the whole search see s5"
  },
  "carina_near": {
   "comoving_dv_lt3": 2,
@@ -37,6 +37,6 @@
     "rv": "12.091184"
    }
   ],
-  "note": "0,82 км/с = порог отбора по движению на 114″ (3,06 мсд/год при 17,67 мсд); 3 км/с шире, с запасом"
+  "note": "0.82 km/s = the proper-motion selection threshold at 114″ (3.06 mas/yr at 17.67 mas); 3 km/s is wider, with a margin"
  }
 }
