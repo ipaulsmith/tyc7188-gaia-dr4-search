@@ -64,7 +64,7 @@ seven stars, four in group A+B and three in group C+D.
 </picture>
 <p align="center">The speed of C towards or away from us, measured 43 times, against the place in its 477.3 d orbit. Line: the orbit found from the positions of C; only its size and the mean speed are fitted. Bottom: dots minus line.</p>
 
-## How it was computed, in plain words
+## How it was computed
 
 The *parallax* of a star is its small yearly shift on the sky; the nearer the star, the
 larger the shift, so it gives the distance. The *proper motion* is the steady drift of a
