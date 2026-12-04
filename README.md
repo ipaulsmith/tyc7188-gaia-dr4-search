@@ -23,7 +23,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/tyc7188-model-loop.webp" alt="Moving model of the candidate seven-star system TYC 7188-1606-1" width="592">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/tyc7188-model-loop-light.webp">
+    <img src="docs/img/tyc7188-model-loop-dark.webp" alt="Moving model of the candidate seven-star system TYC 7188-1606-1" width="592">
+  </picture>
 </p>
 <p align="center">Seven stars in two groups. Solid lines: the three orbits measured by Gaia DR4. The grid shows the pull of gravity. Sizes and speeds are not to scale.</p>
 

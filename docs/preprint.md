@@ -148,8 +148,8 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 | File | What it is |
 |---|---|
-| `tyc7188-model-loop.webp` | Moving model of the candidate system at the top of the README, an animated WebP of 30 s that repeats without a jump. A scheme: orbit sizes and speeds are not to scale. Solid lines are the three orbits measured by Gaia DR4; dashed and dotted lines are not measured and are drawn as circles. The grid sags under each star as a picture of the pull of gravity in the plane of the outer orbit. |
-| `tyc7188-model.png` | One still frame of the same model. |
+| `tyc7188-model-loop-dark.webp`, `tyc7188-model-loop-light.webp` | Moving model of the candidate system at the top of the README, an animated WebP of 30 s that repeats without a jump. The dark file has a transparent background for GitHub's dark theme; the light file shows the same model on a dark card for the light theme. A scheme: orbit sizes and speeds are not to scale. Solid lines are the three orbits measured by Gaia DR4; dashed and dotted lines are not measured and are drawn as circles. The grid sags under each star as a picture of the pull of gravity in the plane of the outer orbit. |
+| `tyc7188-model-dark.png`, `tyc7188-model-light.png` | One still frame of the same model, for the dark and the light theme. |
 | [`readme_figures.py`](img/readme_figures.py) | Script that draws Figures 1, 2 and 3 again in colours for GitHub's dark theme. |
 | `fig1-dark.png`, `fig2-dark.png`, `fig3-dark.png` | Its output. The README shows them to readers who use the dark theme, and `preprint/fig1.png` to `fig3.png` to the others. |
 
