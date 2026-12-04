@@ -58,4 +58,4 @@ Not quoted in the paper: line 28. With the DR4 single-star solutions, which leav
 
 **Run.** From the package root: `cd novelty && python scripts/compare_dr.py`
 
-**Time.** under 1 second
+**Time.** < 1 s

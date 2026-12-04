@@ -48,7 +48,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig1.py`, from `preprint/`.
 
-**Time.** 4 seconds
+**Time.** 4 s
 
 ### `fig2.py`
 
@@ -68,7 +68,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig2.py`, from `preprint/`.
 
-**Time.** 2 seconds
+**Time.** 2 s
 
 ### `fig3.py`
 
@@ -98,7 +98,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python fig3.py`, from `preprint/`.
 
-**Time.** 5 seconds
+**Time.** 5 s
 
 ### `stability.py`
 
@@ -122,7 +122,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python stability.py`, from `preprint/`.
 
-**Time.** under 1 second
+**Time.** < 1 s
 
 ### `table2.py`
 
@@ -142,4 +142,32 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python table2.py`, from `preprint/`.
 
-**Time.** under 1 second
+**Time.** < 1 s
+
+## Pictures of the README (`docs/img/`)
+
+| File | What it is |
+|---|---|
+| `tyc7188-model.png` | Model picture of the candidate system at the top of the README. A scheme: orbit sizes and speeds are not to scale. |
+| [`readme_figures.py`](img/readme_figures.py) | Script that draws Figures 1, 2 and 3 again in colours for GitHub's dark theme. |
+| `fig1-dark.png`, `fig2-dark.png`, `fig3-dark.png` | Its output. The README shows them to readers who use the dark theme, and `preprint/fig1.png` to `fig3.png` to the others. |
+
+### `readme_figures.py`
+
+**Question.** How do the figures of the paper look on GitHub's dark page?
+
+**Inputs.** [`fig1.py`](../preprint/fig1.py), [`fig2.py`](../preprint/fig2.py), [`fig3.py`](../preprint/fig3.py) and the data they read.
+
+**Steps.**
+1. It reads each of the three figure scripts as text.
+2. It swaps the two colour constants of the script: `INK` (text and lines) becomes light, `SURF` (background) becomes the dark colour of GitHub's page. The plot area gets the same dark colour.
+3. It sends the PNG to `docs/img/` and leaves out the PDF.
+4. It runs the changed text. Nothing else changes: the data, the computation and the layout are those of the paper figures, and the files in `preprint/` are not touched.
+
+**Outputs.** `docs/img/fig1-dark.png`, `fig2-dark.png`, `fig3-dark.png`. The figure scripts also print their own check lines.
+
+**In the paper.** Nothing: these pictures are for the README only. `dr4-multiples reproduce` does not run this script.
+
+**Run.** `python docs/img/readme_figures.py`, from the repository root.
+
+**Time.** < 1 s

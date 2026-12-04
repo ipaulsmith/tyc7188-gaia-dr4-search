@@ -105,4 +105,4 @@ A line that does not agree starts with `FAIL`. The last line is `All numbers agr
 
 **Run.** `python check_paper_numbers.py`, from the repository root. The file paths in the script are relative to that folder.
 
-**Time.** under 1 second
+**Time.** < 1 s

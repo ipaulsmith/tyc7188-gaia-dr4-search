@@ -75,7 +75,7 @@ Line 19 ends with "flux ratio 8.79". It is computed from two magnitudes written 
 
 **Run.** From the package root: `cd recheck && python astrometry.py > astrometry_out.txt`
 
-**Time.** about 3 minutes (190 s)
+**Time.** 3 min
 
 ### `velocity_a.py`
 
@@ -111,7 +111,7 @@ Two things the script does not explain. It holds two inner orbits, `IN0` (the Ga
 
 **Run.** From the package root: `cd recheck && python velocity_a.py > velocity_a_out.txt`
 
-**Time.** 64 seconds
+**Time.** 64 s
 
 ### `velocity_c.py`
 
@@ -146,7 +146,7 @@ Not quoted: with scan-angle terms K = -5.11 ± 0.99 (line 6). The strongest resi
 
 **Run.** From the package root: `cd recheck && python velocity_c.py > velocity_c_out.txt`
 
-**Time.** 12 seconds
+**Time.** 12 s
 
 ### `period_controls.py`
 
@@ -170,7 +170,7 @@ The script does not say where the inner-orbit and noise values of the six settin
 
 **Run.** From the package root: `cd recheck && python period_controls.py > period_controls_out.txt`
 
-**Time.** 2 seconds
+**Time.** 2 s
 
 ### `parallax_scan_terms.py`
 
@@ -191,4 +191,4 @@ The script does not say where the inner-orbit and noise values of the six settin
 
 **Run.** From the package root, not from the folder: `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt`
 
-**Time.** 4 seconds
+**Time.** 4 s

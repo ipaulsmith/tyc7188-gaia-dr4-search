@@ -195,7 +195,7 @@ Nothing is written into the repository folder.
 
 The parts are `search`, `check2`, `orbits_extra`, `recheck`, `novelty` and `figures`. The part `search` runs the shell script `selection/run_all.sh` on the saved answers of the archive, so it needs `bash` and no network.
 
-**Parts and time.** The times are from one full run on a laptop, at lowered priority (`taskpolicy -b` on macOS, which slows steps that read many small files). The whole run took 2936 s, about 49 minutes. Your times will differ.
+**Parts and time.** Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 49 minutes. Yours will differ.
 
 | Part | What it runs | Time |
 |---|---|---|
@@ -216,7 +216,7 @@ The parts are `search`, `check2`, `orbits_extra`, `recheck`, `novelty` and `figu
 
 After the last part come the line of the number check and a `Summary` line with the totals, the number of failed commands and the total time.
 
-**Result of the measured run.** Added after the final run.
+
 
 **Options.**
 

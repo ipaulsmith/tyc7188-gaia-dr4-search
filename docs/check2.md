@@ -75,7 +75,7 @@ One result speaks against the orbit and is kept in the report: on the 27 transit
 
 **Run.** From the package root: `cd check2 && python check2_epoch_fit.py > check2_out.txt`
 
-**Time.** about 13 minutes (798 s)
+**Time.** 13 min
 
 ### `check2_rv85.py`
 
@@ -109,4 +109,4 @@ The report has no block numbers. It has eight lines, in this order.
 
 **Run.** From the package root: `cd check2 && python check2_rv85.py > check2_rv85_out.txt`
 
-**Time.** about 4 minutes (241 s)
+**Time.** 4 min

@@ -86,7 +86,7 @@ One thing the code does not explain: for the control D the sign-flip sets never 
 
 **Run.** From the package root: `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt`
 
-**Time.** about 20 minutes (1228 s)
+**Time.** 20 min
 
 ### `e2_rv.py`
 
@@ -128,4 +128,4 @@ The fitted K is negative for both stars. The script leaves the sign free and doe
 
 **Run.** From the package root: `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt`
 
-**Time.** about 3 minutes (203 s)
+**Time.** 3 min
