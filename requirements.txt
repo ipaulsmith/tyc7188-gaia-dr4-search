@@ -1,0 +1,28 @@
+# Exact versions this package was installed and tested with
+# (Python 3.12.13, macOS on Apple silicon, 4 December 2026).
+#
+# numpy, scipy and matplotlib are the versions named in README.md, "How to re-run".
+# The other lines are what they and pytest pull in. The list is the output of
+# `pip freeze` after:
+#     pip install numpy==1.26.4 scipy==1.13.0 matplotlib==3.9.4 pytest
+#
+# Use:
+#     python3.12 -m venv .venv
+#     .venv/bin/pip install -r requirements.txt
+#     .venv/bin/pip install --no-deps -e .
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
+iniconfig==2.3.1
+kiwisolver==1.5.1
+matplotlib==3.9.4
+numpy==1.26.4
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+scipy==1.13.0
+tzdata==2026.6

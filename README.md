@@ -1,5 +1,14 @@
 # Reproducibility package: search of Gaia DR4 two-orbit stars for wide companions, and the seven-star candidate TYC 7188-1606-1
 
+## This private repository
+
+- Explanation of every script in plain Russian: start at [docs/START.md](docs/START.md).
+- Preprint on Zenodo: https://doi.org/10.5281/zenodo.24843857
+- Code and data archive on Zenodo: https://doi.org/10.5281/zenodo.24843286
+
+The folders `docs/` and `unpublished/` are not part of the Zenodo package. Everything below
+this section is the README of the published package, unchanged.
+
 Version 1, December 2026. Author: Pavel Rabtsevich.
 
 Preprint: https://doi.org/10.5281/zenodo.24843857

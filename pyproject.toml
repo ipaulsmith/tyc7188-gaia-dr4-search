@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dr4-multiples"
+version = "1.1.0"
+description = "Check, re-run and query a Gaia DR4 search for candidate systems of four or more stars"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pavel Rabtsevich" }]
+requires-python = ">=3.9"
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Astronomy",
+]
+# numpy 2 changes how one published script writes its archive query, so its
+# cached answer is missed. The published scripts are not patched; numpy stays below 2.
+dependencies = [
+  "numpy>=1.26,<2",
+  "scipy",
+  "matplotlib",
+]
+
+[project.scripts]
+dr4-multiples = "dr4_multiples.cli:main"
+
+[project.urls]
+Preprint = "https://doi.org/10.5281/zenodo.24843857"
+Archive = "https://doi.org/10.5281/zenodo.24843286"
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dr4_multiples"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/unpublished", "/docs/unpublished.md"]
+
+[tool.uv]
+# The versions the published package was run with (README, "How to re-run").
+constraint-dependencies = ["numpy==1.26.4", "scipy==1.13.0", "matplotlib==3.9.4"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
+xfail_strict = true
+filterwarnings = [
+  "error",
+  # The published scripts open files without closing them (for example
+  # json.load(open(...)) in selection/s4_count.py). They are not edited, so this
+  # one warning is let through. The "." stands for ":" which the syntax reserves.
+  "ignore:Exception ignored in. <_io.FileIO:pytest.PytestUnraisableExceptionWarning",
+]
+log_level = "INFO"
+testpaths = ["tests"]
+markers = [
+  "live: queries the public Gaia archive over the network (deselect with '-m \"not live\"')",
+]
