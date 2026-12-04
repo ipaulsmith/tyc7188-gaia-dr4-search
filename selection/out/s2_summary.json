@@ -1,0 +1,9 @@
+{
+ "primaries": 2077,
+ "cones_answered": 2077,
+ "cones_failed": 0,
+ "errors": {},
+ "primary_found_in_own_cone": 2077,
+ "cones_with_other_sources": 1894,
+ "other_sources_total": 111626
+}

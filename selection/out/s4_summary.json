@@ -1,0 +1,186 @@
+{
+ "plan/old": {
+  "groups": 245,
+  "by_bodies": {
+   "4": 210,
+   "5": 33,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 5,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "plan/dedup": {
+  "groups": 245,
+  "by_bodies": {
+   "4": 210,
+   "5": 33,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 5,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "plan/noacc": {
+  "groups": 245,
+  "by_bodies": {
+   "4": 215,
+   "5": 28,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 0,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "plan/strict": {
+  "groups": 245,
+  "by_bodies": {
+   "3": 50,
+   "4": 170,
+   "5": 24,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 0,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ]
+  ]
+ },
+ "elbadry/old": {
+  "groups": 244,
+  "by_bodies": {
+   "4": 209,
+   "5": 33,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 5,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "elbadry/dedup": {
+  "groups": 244,
+  "by_bodies": {
+   "4": 209,
+   "5": 33,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 5,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "elbadry/noacc": {
+  "groups": 244,
+  "by_bodies": {
+   "4": 214,
+   "5": 28,
+   "6": 1,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 0,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ],
+   [
+    6,
+    "1475763102349388032"
+   ]
+  ]
+ },
+ "elbadry/strict": {
+  "groups": 244,
+  "by_bodies": {
+   "3": 50,
+   "4": 169,
+   "5": 24,
+   "7": 1
+  },
+  "sum_ok": true,
+  "tyc_bodies": 7,
+  "tyc_rank": 1,
+  "groups_with_two_primaries": 0,
+  "groups_with_acc_only": 0,
+  "top": [
+   [
+    7,
+    "5448465052078103040"
+   ]
+  ]
+ }
+}

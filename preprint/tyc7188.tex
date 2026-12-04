@@ -1,0 +1,199 @@
+\documentclass{aastex702}
+
+\shorttitle{A candidate seven-star system, TYC 7188-1606-1}
+\shortauthors{Rabtsevich}
+\defcitealias{GaiaDR4}{Gaia Collaboration 2026a}
+\defcitealias{GaiaMission}{Gaia Collaboration et al. 2016}
+\defcitealias{GaiaDR4multiples}{Gaia Collaboration (2026b)}
+\newcommand{\todo}[1]{\textbf{[#1]}}
+
+\begin{document}
+
+\title{A Gaia DR4 search for systems of four or more stars, with a candidate seven-star system, TYC~7188-1606-1}
+
+\author[orcid=0009-0005-0654-6658,gname=Pavel,sname=Rabtsevich]{Pavel Rabtsevich}
+\affiliation{Independent Researcher}
+\email[show]{pavel.rabtsevich.research@gmail.com}
+
+\begin{abstract}
+Gaia Data Release 4 (DR4) gives two orbits at once for 2258 stars, which makes each of them a candidate triple system on its own. I asked which of these candidate triples have further companions and so belong to systems of four or more stars. To answer, I looked for neighbours within 10\,000\,au that share the parallax and the proper motion of each star, and I counted the stars that Gaia reports in every group. The automatic count gives 244 candidate systems: 209 with four stars, 33 with five, one with six (five after a check) and one with seven. The seven-star candidate is TYC 7188-1606-1, at 57\,pc. It consists of two groups that are $114''$ (6450\,au) apart. The first group is a close pair of stars (17.4\,d orbit) with a companion on a 505\,d orbit and another star at $1.9''$. The second group is a star with a companion on a 477\,d orbit and another star at $0.43''$. The two groups have the same parallax and almost the same motion on the sky, but their measured radial velocities differ by about 2\,km\,s$^{-1}$, a difference that the present data can neither explain nor dismiss. Because it is not yet shown that gravity holds the two groups together, the system remains a candidate. The full list and the code of the search are public.
+\end{abstract}
+
+\section{Why this search}
+
+The fourth data release of the Gaia mission \citepalias{GaiaMission}, Gaia DR4 \citepalias{GaiaDR4}, came out on 2 December 2026. Among its new tables of non-single stars is one that holds stars with two orbits at once. A star with two orbits is a candidate triple system, so any further companion that moves with it makes a candidate system of four or more stars.
+
+This work grew out of a search for transiting planets in archival TESS data. That search kept turning up eclipsing binaries that I could not find in the catalogues of variable stars, and I collected them in a list. When DR4 came out, I matched the list against its tables of non-single stars. In one of these systems, TIC 382376334, DR4 splits the wide companion into a $0.74''$ pair, and the system then has four stars. That case raised a simple question: which other DR4 stars sit in systems of four or more? This paper addresses that question for the DR4 stars with two orbits and describes the richest system found.
+
+\section{How the search was done}\label{sec:search}
+
+\subsection{Starting list}
+
+The search starts from table \texttt{nss\_multiple\_orbits}, which holds the stars with two orbits. I took three types of solution from this table: OrbitalAlternativeMultiple (1065 records), SB1SB1 (1028) and SB2SB1 (240). Together they give 2333 records for 2258 different stars. Of these stars, 2077 have a parallax above 1\,mas, and they are the central stars of the search.
+
+\subsection{Finding neighbours}
+
+Around each central star I took every Gaia source within 10\,000\,au on the sky, which gives 111\,626 sources in total. To decide which of these sources move together with their central star, I used the three conditions that \citet{ElBadry2021} apply to wide binaries (their equations 2 to 6):
+
+\begin{enumerate}
+\item \textit{Quality.} Both stars have $\varpi>1$\,mas, $\varpi/\sigma_\varpi>5$, $\sigma_\varpi<2$\,mas and a measured $G$ magnitude.
+\item \textit{Distance.} The two parallaxes agree within $3\sigma$, or within $6\sigma$ for pairs closer than $4''$.
+\item \textit{Motion.} The proper motions differ by no more than a bound orbit allows, $0.44\,{\rm mas\,yr^{-1}}\,(\varpi/{\rm mas})^{1.5}\,(\theta/{\rm arcsec})^{-0.5}$, plus twice the error of the difference, taken along the direction of the difference (their equation 5). Here $\varpi$ is the parallax of the central star and $\theta$ is the separation of the pair on the sky.
+\end{enumerate}
+
+My search differs from their catalogue in two ways: it stops at 10\,000\,au instead of 1\,pc, and it keeps groups of more than two stars, because such groups are the aim. The three conditions leave 252 pairs around 244 central stars. A first pass used a looser error term in the motion condition (the four proper-motion errors added in quadrature) and kept one more pair; all numbers in this paper use the exact rule.
+
+\subsection{Counting stars}
+
+Each system is then counted star by star from what Gaia DR4 reports. The central star counts as three, because it has two orbits. A neighbour counts as two if DR4 gives it an orbit, an eclipsing-binary solution or an acceleration solution, and as one otherwise. A close companion listed in \texttt{nss\_resolved\_pair} adds one more; there are five of these, so the list has $244+252+5=501$ members. Two cautions apply to these counts. An orbit shows that a companion is there but not what it is: the companion can be a brown dwarf or a white dwarf. An acceleration alone is weaker evidence than an orbit. The published list therefore states the basis of each count.
+
+\subsection{What the search found}
+
+The search gives 244 candidate systems of four or more stars: 209 with four, 33 with five, one with six and one with seven. Two variations show how much these numbers depend on the weakest members. If an acceleration alone is not counted, which affects five neighbours, the numbers become 214, 28, 1 and 1. If the 18 members that carry the DR4 flag \texttt{unreliable\_astrometry} are removed, the numbers become 194, 32, 1 and 1, and 16 systems fall below four stars. The list is an automatic selection: only the two top systems were checked one by one. Table~\ref{tab:2} gives the 35 systems with five or more stars.
+
+The six-star case, HIP 66514, is already known as a system of five stars \citep[Multiple Star Catalog;][]{Tokovinin2018}. Gaia gives it two orbits (371\,d and 11.6\,d), but this solution has a significance of only 1.3 in the Gaia table and its second orbit fails the strict-sample criteria of \citetalias{GaiaDR4multiples} (their Table 2), so I do not count a sixth star. The list still shows it as six, because the list is automatic.
+
+\begin{table}[ht!]
+\centering
+\caption{The 35 candidate systems with five or more stars: number of stars $N$, Gaia DR4 source of the central star, its parallax (mas) and $G$ magnitude. The full list, with all members and the 209 four-star systems, is in \texttt{candidates\_final.csv}.\label{tab:2}}
+\begin{tabular}{clrr@{\hspace{2.5em}}clrr}
+\hline\hline
+$N$ & Gaia DR4 source & $\varpi$ & $G$ & $N$ & Gaia DR4 source & $\varpi$ & $G$ \\
+\hline
+7 & 5448465052078103040 & 17.67 & 10.1 & 5 & 4978130467754999168 & 7.53 & 14.4 \\
+6$^{c}$ & 1475763102349388032 & 22.35 & 7.8 & 5 & 5226787874240308480 & 2.22 & 6.8 \\
+5 & 1154804727507074304 & 6.11 & 11.2 & 5 & 5307291225109501440 & 1.64 & 11.8 \\
+5$^{a}$ & 1307088226122459904 & 3.45 & 11.7 & 5 & 5330711239397558528 & 5.86 & 13.9 \\
+5 & 1308797932344156416 & 5.85 & 10.2 & 5 & 5392002484292911104 & 4.81 & 13.6 \\
+5 & 1847647479943626752 & 6.02 & 12.0 & 5 & 5442305175625553664 & 16.71 & 11.2 \\
+5 & 1866912508511597056 & 3.59 & 10.8 & 5 & 5630554309464103808 & 3.71 & 11.9 \\
+5 & 2179683709314021504 & 4.64 & 8.9 & 5 & 5636691581507873408 & 7.96 & 10.4 \\
+5 & 224870713661948288 & 19.27 & 11.9 & 5 & 5655205639330731520 & 4.61 & 9.6 \\
+5 & 2499706292378631040 & 7.61 & 11.7 & 5 & 5776191054129718784 & 8.05 & 8.9 \\
+5 & 2561692802287359616 & 9.02 & 12.5 & 5 & 5812895844644193024 & 8.56 & 14.5 \\
+5$^{a}$ & 2907602738096182784 & 22.84 & 6.1 & 5 & 5885639052929929472 & 12.07 & 9.8 \\
+5$^{b}$ & 2912923171784474624 & 2.16 & 10.4 & 5$^{a}$ & 5985747864325348736 & 6.84 & 12.8 \\
+5 & 2926233069275670272 & 2.21 & 10.5 & 5 & 5993050549993962112 & 9.28 & 12.6 \\
+5 & 3463340754232577152 & 6.30 & 10.3 & 5$^{a}$ & 6369481893479499776 & 8.20 & 8.3 \\
+5 & 3797206978968367616 & 16.53 & 8.0 & 5 & 6426914196162971648 & 16.87 & 12.9 \\
+5$^{a}$ & 458319228639270016 & 32.33 & 8.0 & 5 & 6587386200247355520 & 11.88 & 11.1 \\
+5 & 4666561166301852928 & 5.96 & 9.7 &  & & &  \\
+\hline
+\end{tabular}
+\tablecomments{$^{a}$ Four stars if an acceleration alone is not counted. $^{b}$ Four stars without the member flagged \texttt{unreliable\_astrometry}. $^{c}$ HIP 66514: five after a check (see text).}
+\end{table}
+
+\subsection{Tests of the search}\label{sec:tests}
+
+Three tests show how many real companions the rules lose and how often they accept a chance neighbour. Their design was written down before the first runs. The switch to the exact error term came after these runs, and all three tests were then run again with it.
+
+\textit{Planted companions.} To each central star I added 20 artificial bound companions on random orbits: semi-major axis from 50 to 15\,000\,au, eccentricity from 0 to 0.9, total mass from 1 to $3.5\,M_\odot$, brightness up to 6\,mag fainter than the star, and errors typical for Gaia sources of that brightness. Of the 41\,540 planted companions, 39\,294 fall within 10\,000\,au on the sky, and the rules keep 99.6\% of these. Most of the lost companions are faint and fail the parallax-quality limit. This test checks only the rules; it says nothing about companions that Gaia did not resolve or measure.
+
+\textit{Chance neighbours in the whole search.} Following \citet{ElBadry2021}, I repeated the full search 16 times with every central star moved by $0.5^\circ$ or $1^\circ$ in one of eight directions, so that any neighbour found is there by chance. The 16 repeats give 5 chance neighbours in total, which means that about 0.3 of the 252 real pairs is expected to be a chance one. All five chance neighbours are single sources: none adds two or three stars, as the distant group of the seven-star candidate does (Section~\ref{sec:seven}). For zero such cases in 16 repeats, the 95\% upper limit is 0.19 per search. The test covers unrelated field stars, but it does not cover unbound members of the same moving group.
+
+\textit{Chance neighbours of TYC 7188-1606-1.} I moved the brightest star of the seven-star candidate, A, to 2000 other places between $0.5^\circ$ and $4.5^\circ$ away, and none of these places has a chance neighbour within 10\,000\,au.
+
+\section{The seven-star candidate, TYC 7188-1606-1}\label{sec:seven}
+
+TYC 7188-1606-1 is the only system in the list with seven stars. Gaia DR4 sees it as four sources in two groups (Table~\ref{tab:1} and Figure~\ref{fig:1}). A is the central star of the search, with a solution of type OrbitalAlternativeMultiple. B and C are its neighbours by the three conditions, and D enters the count as the close companion of C listed in \texttt{nss\_resolved\_pair}. Group A+B has four stars: A is a close pair, Aa1 and Aa2, with a companion Ab on a wider orbit, and B is a separate source $1.9''$ from A. Group C+D has three stars: C is a star, Ca, with a companion Cb, and D is a separate source $0.43''$ from C. The two groups are $114''$ apart, which is 6450\,au at the distance of 57\,pc. Figure~\ref{fig:2} shows how the seven stars are arranged.
+
+\begin{table}[ht!]
+\centering
+\caption{Gaia DR4 data for TYC 7188-1606-1. Aa1, Aa2, Ab and Cb are not separate Gaia sources. They are known only from orbits. The catalogue $G$ of D, 13.22, is almost that of C, so I treat it as blended light.\label{tab:1}}
+\begin{tabular}{llccl}
+\hline\hline
+Component & Gaia DR4 source & $G$ & $\varpi$ (mas) & What Gaia DR4 reports \\
+\hline
+Aa1 + Aa2 & 5448465052078103040 & 10.14 & $17.668\pm0.031$ & double-lined spectroscopic orbit, $P=17.434$\,d \\
+Ab & same source & & & astrometric orbit, $P=504.8\pm0.4$\,d \\
+B & 5448465052078627584 & 13.62 & $17.732\pm0.037$ & $1.9''$ from A (WDS J10251$-$3246) \\
+Ca & 5448465189517583360 & 13.17 & $17.680\pm0.098$ & $114''$ from A \\
+Cb & same source & & & astrometric orbit, $P=477.3\pm1.5$\,d \\
+D & 5448465189517583232 & blended & $17.657\pm0.136$ & $0.43''$ from C, new in DR4 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=1.0\textwidth]{fig1.pdf}
+\caption{Left: the two groups on the sky, as offsets from star A (North up, East left). Arrows show the Gaia DR4 proper motion of each group's centre of mass over 1000 years. The arrows are almost equal and parallel: the groups share their proper motion. Right: each group enlarged.\label{fig:1}}
+\end{figure*}
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.9\textwidth]{fig2.pdf}
+\caption{Hierarchy of the candidate system, drawn as in the Multiple Star Catalog \citep{Tokovinin2018}. Open circles are pairs, with the orbital period or the separation on the sky. Filled circles are stars.\label{fig:2}}
+\end{figure*}
+
+\subsection{Are the two long orbits real?}\label{sec:orbits}
+
+Two of the seven components, Ab and Cb, are not seen directly: Gaia gives only an astrometric orbit for each, 505\,d for Ab and 477\,d for Cb. The 505\,d orbit of A passes the strict-sample criteria of \citetalias{GaiaDR4multiples}. The 477\,d orbit of C needs more care, because a neighbour as close as $0.43''$ is known to create false periods in Gaia data \citep{Holl2023}, and D is such a neighbour. I therefore checked it in four ways.
+
+\textit{A new fit.} I fitted the DR4 epoch astrometry of C again. A free fit gives a period of 477.3\,d. With the shape of the catalogue orbit held fixed, the wobble (the semi-major axis of the photocentre orbit) is $3.05\pm0.10$\,mas; the catalogue gives 3.04\,mas.
+
+\textit{Scan angle.} A false period caused by a close neighbour follows the direction in which Gaia scans across the pair. When terms tied to the scan angle (its second and third harmonics) are added to the fit, the orbit stays, with a period of 476\,d and a wobble of 3.01\,mas. Transits scanned along the line from C to D and transits scanned across it give periods of 476\,d and 480\,d. The wobble in the two sets, $2.4\pm1.0$ and $3.5\pm0.2$\,mas for the catalogue orbit shape, agrees within the errors.
+
+\textit{Noise alone.} To see whether noise can imitate such an orbit, I ran the same period search on simulated data sets with no long orbit, for C and for A. There were four kinds, 4000 sets of each: random noise of the size of the Gaia errors, the real residuals shuffled between transits, and the real residuals with their signs flipped by groups of transits (two ways of grouping). None of these data sets gave a signal as strong as the real one. Star D served as a control. Its weak signal is matched in 15\% and 42\% of the sets of the first two kinds and in none of the sign-flip sets, and I do not count it as a detection.
+
+\textit{Velocities.} The astrometric orbits are fitted to positions. For C, Gaia uses a mean radial velocity only to correct for the radial motion (column \texttt{rv\_used}), so the radial velocities of single epochs are a second kind of measurement, though from the same mission. For C, I fixed the period, eccentricity and phase to the values from astrometry and fitted only the amplitude and the mean velocity. The velocities follow the period and phase of the orbit (Figure~\ref{fig:3}) with a velocity amplitude $K=5.3\pm0.9$\,km\,s$^{-1}$, where the error includes extra scatter fitted with the orbit; the astrometric orbit predicts 3.9\,km\,s$^{-1}$ for the photocentre. To test this result I flipped the signs of the velocity residuals 20\,000 times, keeping together the velocities taken within a day of each other (21 groups); only 28 trials (0.14\%) gave a signal as strong. A search with eccentric orbits in the velocities alone, with no input from astrometry, has its best period at 492\,d, with 85\,d almost as strong. Noise gives a signal that strong in about 2\% of trials, and the 85\,d peak is at the level of noise once the 477\,d orbit is subtracted. For A, the centre-of-mass velocity of the inner pair changes with time. A scan with sinusoids between 40 and 2500\,d has its strongest peak at 500\,d and the next at 53\,d; a noiseless 505\,d orbit sampled on the same dates also gives a peak near 53\,d. In a search with eccentric orbits the 53\,d peak is slightly stronger than the one near 500\,d. The best phase in the velocities is 35 to 38\,d later than the astrometric one, a shift that the velocities cannot tell from zero, so the two phases are compatible but not shown to be equal. The amplitude is not settled either: different selections of the same spectra give 1.4 to 6.8\,km\,s$^{-1}$.
+
+\begin{figure*}[ht!]
+\centering
+\includegraphics[width=0.9\textwidth]{fig3.pdf}
+\caption{Gaia DR4 radial velocities of C (43 epochs, from the blended spectrum of C and D) against the phase of the 477.3\,d astrometric orbit. The line is the orbit with period, eccentricity and phase fixed by astrometry. Only the amplitude with its sign and the mean velocity are fitted. Bottom: observed minus computed.\label{fig:3}}
+\end{figure*}
+
+\subsection{Do the two groups belong together?}\label{sec:bound}
+
+The two groups agree in distance and in motion on the sky, but not clearly in radial velocity.
+
+\textbf{Distance.} The two groups are at the same distance within the errors: with the orbits included, the parallaxes of A and C differ by $-0.01\pm0.10$\,mas. In DR2 and DR3 both stars were fitted as single, and their parallaxes then differed by 5 to $8\sigma$.
+
+\textbf{Motion on the sky.} The velocities on the sky of the two centres of mass differ by 0.17\,km\,s$^{-1}$ (0.04 to 0.39 over the range of masses tried), while the escape speed at 6450\,au is 0.89\,km\,s$^{-1}$.
+
+\textbf{Motion along the line of sight.} The radial velocities give no such clear answer. With the orbits fitted, the mean velocity is 14.4\,km\,s$^{-1}$ for A and 16.7\,km\,s$^{-1}$ for the blended spectrum of C and D, and the difference of about 2.3\,km\,s$^{-1}$ is larger than the escape speed. The Gaia catalogue means, which do not remove the orbits, are $14.4\pm0.4$ and $15.0\pm0.5$\,km\,s$^{-1}$. This difference does not rule out a bound pair, because 16.7\,km\,s$^{-1}$ is not the velocity of the centre of mass of C+D: that velocity depends on how much of the spectrum comes from D, which is unknown. In two cases that I considered, the difference between the centres of mass is 1.3\,km\,s$^{-1}$ (some lines from D) and 0.6\,km\,s$^{-1}$ (lines of C only), one above the escape speed and one below. The line-of-sight velocities therefore do not decide the question.
+
+\textbf{Binding energy.} Masses from brightness \citep{Pecaut2013} and, for the close pair in A, from its Gaia orbit give about $2.1\,M_\odot$ for A+B and $0.8\,M_\odot$ for C+D. With the separation on the sky $s$, the quantity $G M_1 M_2/s$ is about $5\times10^{35}$\,J, while \citet{GonzalezPayo2023}, who compute the same quantity for the widest known systems, find a lower boundary near $10^{33}$\,J. This quantity is only the size of the potential energy for the separation on the sky. It leaves out the kinetic energy and the unknown depth, so it shows that the pair is not unusually wide, not that it is bound.
+
+\textbf{Galactic tide.} For $2.9\,M_\odot$ the tidal radius is 1.9\,pc \citep{Jiang2010}, which is 61 times the separation on the sky.
+
+\textbf{Chance.} The tests find no chance group like this one among field stars (Section~\ref{sec:tests}). Star A is a candidate member of the Carina-Near moving group \citep{Gagne2026}, and stars of one moving group can share their motion without being bound, so its members are a separate case. Within $5^\circ$ of A, only two other stars with a parallax within 5\,mas of that of A move on the sky like A to within 3\,km\,s$^{-1}$, and the nearest is $2.5^\circ$ away. The expected number of such stars within $114''$ of A is $8\times10^{-5}$.
+
+\subsection{Is the arrangement stable?}
+
+A system of many stars lasts only if each orbit is much wider than the one inside it. The limit used here is that of \citet{Mardling2001}, in the form given by \citet[][his equation 3]{Tokovinin2018}; it holds for orbits in one plane and grows with the eccentricity of the outer orbit. For a circular outer orbit the limit is a period ratio of 4.7. The 505\,d orbit has an eccentricity of 0.44, which raises the limit to between 13 and 17, depending on the mass of Ab. The observed ratio, 505\,d to 17.4\,d, is 29, so this ratio is above the limit.
+
+The wider levels are known only as separations on the sky, and periods estimated from separations are good to a factor of about three \citep{Tokovinin2018}. These periods come out near 780\,yr for B around A, 135\,yr for D around C and 300\,000\,yr for the two groups. Each period ratio is then 100 or more, which is above the limit unless one of these orbits has an eccentricity above about 0.8.
+
+\subsection{Was it known before?}
+
+The system is not in the Multiple Star Catalog (version of 19 June 2026), and the Washington Double Star Catalog (WDS) lists only the A+B pair.
+
+\section{What is still open}\label{sec:open}
+
+Four questions are still open, and the answer to each of them can change the count of seven.
+
+\begin{enumerate}
+\item \textbf{Whether the two groups are bound.} The motion on the sky fits a bound pair, but the velocities along the line of sight do not decide (Section~\ref{sec:bound}). The separation along the line of sight is also unknown: the parallax error corresponds to 0.33\,pc, while the separation on the sky is 0.03\,pc. In addition, Gaia gives each close pair a second solution in \texttt{nss\_resolved\_pair}, and in these the parallaxes are $18.12\pm0.20$\,mas for A+B and $16.95\pm0.23$\,mas for C+D, a difference of $3.9\sigma$. The parallax of C also changes from $17.67\pm0.10$ to $17.28\pm0.19$\,mas when the scan-angle terms of Section~\ref{sec:orbits} are added to my fit. The agreement in Section~\ref{sec:bound} therefore depends on the astrometric model.
+\item \textbf{Confirmation with another instrument.} No orbit in this system has been confirmed outside Gaia. Separate spectra of C and D would test the 477\,d orbit directly and would give the velocity of each group much more exactly. A high-resolution image of the pair would give the share of light that comes from D.
+\item \textbf{Masses of the unseen companions.} Cb is about $0.09\,M_\odot$, a star at the low-mass end, if D gives about 10\% of the blended light of C+D, as my split of the Gaia DR4 light suggests. The estimate depends on the mass scale and falls to the brown-dwarf limit near $0.08\,M_\odot$ if D gives half of the light or more. The mass of Ab is not measured, because the amplitude of its velocity signal is not settled (Section~\ref{sec:orbits}), so Ab is not shown to be a star.
+\item \textbf{More companions.} B and D have noisy astrometry: their RUWE, which is near 1 for a good single-star fit, is 2.76 and 10.75, though neither carries the \texttt{unreliable\_astrometry} flag. A bright neighbour within $2''$ can cause such noise, but a further unseen companion is not excluded.
+\end{enumerate}
+
+\section{Summary}
+
+A search around the Gaia DR4 stars with two orbits gives 244 candidate systems of four or more stars. The richest of them, TYC 7188-1606-1, is a candidate system of seven stars in two groups 6450\,au apart on the sky. Its two long orbits hold up in the checks that Gaia data alone allow, and its two groups share their parallax and their motion on the sky. Whether gravity holds the two groups together is not yet shown: the line-of-sight velocities do not decide, and the separation along the line of sight is unknown. Separate spectra of C and D are the observation that would test the 477\,d orbit and measure the velocity of each group.
+
+\begin{acknowledgments}
+Data and code: the queries, scripts, outputs and checksums of the search and of the orbit checks are on Zenodo, \url{https://doi.org/10.5281/zenodo.24843286}. The README there maps the numbers in this paper to their scripts and output files, and names the few that have no script in version 1: the masses, the centre-of-mass velocities of Section~\ref{sec:bound} and the mass of Cb. The candidate list is \texttt{candidates\_final.csv} (244 systems, 501 members, with quality flags and the reason for each count). Figures 1 to 3 are made by \texttt{fig1.py}, \texttt{fig2.py} and \texttt{fig3.py} in the same package, the stability limit by \texttt{stability.py}.
+
+This work has made use of data from the European Space Agency (ESA) mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+
+AI disclosure statement: archive queries, analysis code, independent re-computation of the results, a review of the draft and a first draft of this text were produced with Claude Opus 5.5 and Claude Fable 5.2 (Anthropic), GPT-6.2 Astra (OpenAI) and Gemini 4 Carbon (Google). The author checked the text, the numbers and the references.
+\end{acknowledgments}
+
+\bibliography{references}{}
+\bibliographystyle{aasjournalv7}
+
+\end{document}

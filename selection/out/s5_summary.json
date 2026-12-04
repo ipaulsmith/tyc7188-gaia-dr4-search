@@ -1,0 +1,297 @@
+{
+ "fields": {
+  "primaries": 2077,
+  "answered": 2077,
+  "failed": 0,
+  "rows": 2683
+ },
+ "known_pairs_check": {
+  "real_pairs": 252,
+  "recovered_from_fields": 251,
+  "missing": [
+   [
+    [
+     "1761444226437157504",
+     "1761444226437157376"
+    ],
+    0.2357
+   ]
+  ],
+  "extra": [],
+  "missing_all_closer_than_0p5": true
+ },
+ "density_lookalikes": {
+  "home_without_members": 73,
+  "shifted_mean_per_shift": 17.6875,
+  "ratio_home_to_shifted": 4.127,
+  "note": "суммы по всем 2077 главным, круги 12 500 а.е."
+ },
+ "shifts": [
+  {
+   "shift": [
+    0.5,
+    0
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    45
+   ],
+   "companions_10000au": 2,
+   "companions_tight": 0,
+   "primaries_with_any": 2,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    90
+   ],
+   "companions_10000au": 2,
+   "companions_tight": 1,
+   "primaries_with_any": 2,
+   "primaries_tight_ge1_body": 1,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    135
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    180
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    225
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    270
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    0.5,
+    315
+   ],
+   "companions_10000au": 1,
+   "companions_tight": 0,
+   "primaries_with_any": 1,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    0
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    45
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    90
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    135
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    180
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    225
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    270
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  },
+  {
+   "shift": [
+    1.0,
+    315
+   ],
+   "companions_10000au": 0,
+   "companions_tight": 0,
+   "primaries_with_any": 0,
+   "primaries_tight_ge1_body": 0,
+   "primaries_tight_ge3_bodies": 0,
+   "primaries_ge3_bodies_10000au": 0,
+   "fake_ge7_total": 0
+  }
+ ],
+ "R1_per_primary_per_direction_10000au": 0.00015045739046701975,
+ "R1_per_primary_per_direction_tight": 3.0091478093403947e-05,
+ "R2_fraction_repeats_tight_ge3_bodies": 0.0,
+ "R2b_fraction_repeats_tight_ge1_body": 0.0625,
+ "expected_false_ge3_tight_per_search": 0.0,
+ "expected_false_ge1_tight_per_search": 0.0625,
+ "expected_false_ge3_bodies_10000au_per_search": 0.0,
+ "main_variant": "elbadry",
+ "AU_TIGHT": 6500.0,
+ "expected_false_companions_10000au_per_search": 0.3125,
+ "expected_primaries_with_false_companion_per_search": 0.3125,
+ "upper95_if_zero_independent": 0.1875,
+ "model": {
+  "lambda_tight_per_primary": 3.0091478093403947e-05,
+  "fraction_chance_with_ge2_bodies": 0.0,
+  "fraction_chance_with_ge3_bodies": 0.0,
+  "expected_ge3_from_one_triple_companion": 0.0,
+  "expected_ge3_from_pair_plus_single": 0.0,
+  "note": "≥3 тел ближе 6450 а.е.: либо один случайный попутчик сам из ≥3 тел, либо двойной + ещё один"
+ },
+ "variants_real_positions": {
+  "base": {
+   "primaries_with_companion": 244,
+   "pairs": 252,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.3125
+  },
+  "radius_7500": {
+   "primaries_with_companion": 235,
+   "pairs": 242,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.0625
+  },
+  "radius_12500": {
+   "primaries_with_companion": 255,
+   "pairs": 266,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.6875
+  },
+  "pm_x0.8": {
+   "primaries_with_companion": 228,
+   "pairs": 236,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.3125
+  },
+  "pm_x1.2": {
+   "primaries_with_companion": 247,
+   "pairs": 255,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.375
+  },
+  "old_rule_plan": {
+   "primaries_with_companion": 245,
+   "pairs": 253,
+   "tyc_companions": 2,
+   "false_pairs_per_search": 0.75
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "gaia_id": "1475763102349388032",
+ "multi": [
+  {
+   "source_id": "1475763102349388032",
+   "solution_type": "OrbitalAlternativeMultiple",
+   "period": "371.14525796907776",
+   "period2": "11.576208798891447",
+   "significance": "1.3061237",
+   "flags": "1099511627776"
+  }
+ ],
+ "k2_a0": {
+  "source_id": "1475763102349388032",
+  "strict_sample": "false",
+  "dbic_k0": "81.78931",
+  "dbic_k1": "34.468277",
+  "dbic_k1_hp": "36.725418",
+  "dbic_k2_hp": "3.989136"
+ },
+ "plan/old": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "plan/dedup": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "plan/noacc": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "plan/strict": {
+  "n_bodies": 5,
+  "members": "1475763102349388032:2(вторая орбита вне strict_sample;2 тела: OrbitalAlternativeMultiple (одна орбита)) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "elbadry/old": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "elbadry/dedup": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "elbadry/noacc": {
+  "n_bodies": 6,
+  "members": "1475763102349388032:3(3 тела: OrbitalAlternativeMultiple) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ },
+ "elbadry/strict": {
+  "n_bodies": 5,
+  "members": "1475763102349388032:2(вторая орбита вне strict_sample;2 тела: OrbitalAlternativeMultiple (одна орбита)) | 1475763274146789248:1() | 1475763274146789376:1() | 1475768977862070400:1()",
+  "rp_extra": ""
+ }
+}

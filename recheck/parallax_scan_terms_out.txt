@@ -1,0 +1,3 @@
+no scan-angle terms, free-fit orbit    parallax 17.668 +- 0.100 mas, a0 3.041 mas, chi2 81.91
+no scan-angle terms, catalogue orbit   parallax 17.657 +- 0.100 mas, a0 3.051 mas, chi2 82.16
+scan-angle harmonics 2 and 3           parallax 17.282 +- 0.191 mas, a0 3.004 mas, chi2 74.32

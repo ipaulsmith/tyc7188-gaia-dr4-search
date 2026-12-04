@@ -1,0 +1,23 @@
+{
+ "records_archive_count": 2333,
+ "records_by_type": {
+  "SB2SB1": 240,
+  "SB1SB1": 1028,
+  "OrbitalAlternativeMultiple": 1065
+ },
+ "records_fetched": 2333,
+ "unique_sources": 2258,
+ "sources_with_2_records": 75,
+ "dup_type_pairs": {
+  "OrbitalAlternativeMultiple+SB1SB1": 60,
+  "OrbitalAlternativeMultiple+SB2SB1": 15
+ },
+ "fate": {
+  "главная звезда поиска": 2077,
+  "параллакс <= 1 мсд": 160,
+  "нет параллакса": 20,
+  "нет строки в gaia_source": 1
+ },
+ "primaries": 2077,
+ "check_sum": true
+}

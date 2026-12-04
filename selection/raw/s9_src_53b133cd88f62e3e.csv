@@ -1,0 +1,2 @@
+source_id,ra,dec,parallax,parallax_error,ruwe,unreliable_astrometry,astrometry_origin,phot_g_mean_mag
+93961587945139584,28.98778201036617,20.045050760776025,8.699450357354433,0.04618784,1.4002604,false,all_source_astrometry,16.118696

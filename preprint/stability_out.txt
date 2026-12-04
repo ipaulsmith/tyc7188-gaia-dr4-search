@@ -1,0 +1,6 @@
+observed P_out/P_in = 28.96
+limit, circular outer orbit, q -> 0: 4.69
+limit, e_out = 0.442, q_out = 0.00: 16.7
+limit, e_out = 0.442, q_out = 0.25: 15.3
+limit, e_out = 0.442, q_out = 0.50: 14.2
+limit, e_out = 0.442, q_out = 1.00: 12.7

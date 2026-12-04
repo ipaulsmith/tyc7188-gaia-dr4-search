@@ -1,0 +1,56 @@
+{
+ "field_stars_plx10_30": 949,
+ "A": {
+  "source_id": "5448465052078103040",
+  "ra": "156.27473482284108",
+  "dec": "-32.76325447870058",
+  "parallax": "17.667543250452137",
+  "parallax_error": "0.030802183",
+  "pmra": "-102.24670295692508",
+  "pmdec": "33.415682998069926",
+  "pmra_error": "0.012679775",
+  "pmdec_error": "0.012251299",
+  "phot_g_mean_mag": "10.13903",
+  "radial_velocity": "14.406062",
+  "radial_velocity_error": "0.41041076"
+ },
+ "shifts": {
+  "n": 2000,
+  "ge1_within_tight": 0,
+  "ge2_within_tight": 0,
+  "ge1_within_10000au": 0,
+  "mean_within_tight": 0.0
+ },
+ "analytic": {
+  "stars_passing_at_114arcsec": 0,
+  "ids": [],
+  "expected_in_114arcsec": 0.0,
+  "with_look_elsewhere_2077": 0.0,
+  "note": "только звёзды с движением как у A; для числа на весь поиск см. s5"
+ },
+ "carina_near": {
+  "comoving_dv_lt3": 2,
+  "comoving_dv_lt0p82": 1,
+  "expected_within_114arcsec": 8.021071179585717e-05,
+  "expected_within_114arcsec_dv_lt0p82": 4.010535589792858e-05,
+  "nearest": [
+   {
+    "source_id": "5461307313530852480",
+    "d_deg": 2.463,
+    "plx": 12.913943908164013,
+    "dv_tan": 0.65,
+    "G": "14.839153",
+    "rv": "14.008616"
+   },
+   {
+    "source_id": "5461420906824891904",
+    "d_deg": 2.952,
+    "plx": 16.99016002317448,
+    "dv_tan": 2.07,
+    "G": "13.480722",
+    "rv": "12.091184"
+   }
+  ],
+  "note": "0,82 км/с = порог отбора по движению на 114″ (3,06 мсд/год при 17,67 мсд); 3 км/с шире, с запасом"
+ }
+}
