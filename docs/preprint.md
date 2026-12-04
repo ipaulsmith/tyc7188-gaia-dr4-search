@@ -48,7 +48,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig1.py`, from `preprint/`.
 
-**Time.** 4 s
+**Time.** 4 s
 
 ### `fig2.py`
 
@@ -68,7 +68,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig2.py`, from `preprint/`.
 
-**Time.** 2 s
+**Time.** 2 s
 
 ### `fig3.py`
 
@@ -98,7 +98,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python fig3.py`, from `preprint/`.
 
-**Time.** 5 s
+**Time.** 5 s
 
 ### `stability.py`
 
@@ -122,7 +122,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python stability.py`, from `preprint/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ### `table2.py`
 
@@ -142,7 +142,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python table2.py`, from `preprint/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ## Pictures of the README (`docs/img/`)
 
@@ -170,4 +170,4 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python docs/img/readme_figures.py`, from the repository root.
 
-**Time.** < 1 s
+**Time.** < 1 s

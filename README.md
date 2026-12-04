@@ -15,7 +15,7 @@
 <p align="center">
   <img src="docs/img/tyc7188-model.png" alt="Model of the candidate seven-star system TYC 7188-1606-1" width="520">
 </p>
-<p align="center"><sub>Seven stars in two groups. Solid lines: the three orbits measured by Gaia DR4. Not to scale.</sub></p>
+<p align="center">Seven stars in two groups. Solid lines: the three orbits measured by Gaia DR4. Not to scale.</p>
 
 ## What this is
 
@@ -50,19 +50,19 @@ seven stars, four in group A+B and three in group C+D.
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/fig2-dark.png">
   <img src="preprint/fig2.png" alt="Hierarchy of the candidate system: who orbits whom" width="100%">
 </picture>
-<p align="center"><sub>Who orbits whom. Open circles: pairs, with the orbital period in days (d) or the separation on the sky. Filled circles: stars.</sub></p>
+<p align="center">Who orbits whom. Open circles: pairs, with the orbital period in days (d) or the separation on the sky. Filled circles: stars.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/fig1-dark.png">
   <img src="preprint/fig1.png" alt="The two groups on the sky and their motion over 1000 years" width="100%">
 </picture>
-<p align="center"><sub>The two groups on the sky, as offsets from star A. Arrows: the motion of each group in 1000 years, almost equal and parallel. Right: each group enlarged.</sub></p>
+<p align="center">The two groups on the sky, as offsets from star A. Arrows: the motion of each group in 1000 years, almost equal and parallel. Right: each group enlarged.</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/fig3-dark.png">
   <img src="preprint/fig3.png" alt="Radial velocities of star C against the phase of its 477 d orbit" width="100%">
 </picture>
-<p align="center"><sub>The speed of C towards or away from us, measured 43 times, against the place in its 477.3 d orbit. Line: the orbit found from the positions of C; only its size and the mean speed are fitted. Bottom: dots minus line.</sub></p>
+<p align="center">The speed of C towards or away from us, measured 43 times, against the place in its 477.3 d orbit. Line: the orbit found from the positions of C; only its size and the mean speed are fitted. Bottom: dots minus line.</p>
 
 ## How it was computed, in plain words
 
@@ -189,22 +189,22 @@ environment of the Install section, and overwrites its own output in place, so
 
 | # | Command | What it does | Paper | Time |
 |:-:|---|---|:-:|--:|
-| 1 | `cd selection && bash run_all.sh` | The eleven search scripts `s1` to `s9`, from the saved answers of the Gaia archive in `selection/raw/`. Writes the tables, summaries and logs in `selection/out/`, the candidate list among them, and `selection/SHA256SUMS` | 2 | 3 min |
-| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements; tests whether D, the scan direction or chance could fake it | 3.1 | 13 min |
-| 3 | `cd check2 && python check2_rv85.py > check2_rv85_out.txt` | Finds where an 85 d peak in the velocities of C comes from | 3.1 | 4 min |
-| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | How often noise alone gives an orbit as strong as the measured ones: 4000 simulated data sets per noise model, D as a control | 3.1 | 20 min |
-| 5 | `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt` | The same question for the velocities of A and C | 3.1 | 3 min |
-| 6 | `cd recheck && python astrometry.py > astrometry_out.txt` | A second, separately written fit of the orbits from the positions | 3.1 | 3 min |
-| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | A second, separately written test of the velocities of A | 3.1 | 64 s |
-| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the velocities of C | 3.1 | 12 s |
-| 9 | `cd recheck && python period_controls.py > period_controls_out.txt` | Which periods in the velocities of A are echoes of the observation dates | 3.1 | 2 s |
-| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | The distance of C with and without terms tied to the scan direction | 4 | 4 s |
-| 11 | `cd novelty && python scripts/compare_dr.py` | What Gaia DR2, DR3 and DR4 say about A, B, C and D. Writes `novelty/compare_dr.md` | 3.2 | < 1 s |
-| 12 | `cd preprint && python fig1.py` | Figure 1 (`fig1.png`, `fig1.pdf`) | 3 | 4 s |
-| 13 | `cd preprint && python fig2.py` | Figure 2 | 3 | 2 s |
-| 14 | `cd preprint && python fig3.py` | Figure 3 | 3.1 | 5 s |
-| 15 | `cd preprint && python stability.py` | The stability limit of the orbits inside A (saved as `stability_out.txt`) | 3.3 | < 1 s |
-| 16 | `python check_paper_numbers.py` | Compares the numbers printed in the paper with the output files. Ends with "All numbers agree." | | < 1 s |
+| 1 | `cd selection && bash run_all.sh` | The eleven search scripts `s1` to `s9`, from the saved answers of the Gaia archive in `selection/raw/`. Writes the tables, summaries and logs in `selection/out/`, the candidate list among them, and `selection/SHA256SUMS` | 2 | 3 min |
+| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements; tests whether D, the scan direction or chance could fake it | 3.1 | 13 min |
+| 3 | `cd check2 && python check2_rv85.py > check2_rv85_out.txt` | Finds where an 85 d peak in the velocities of C comes from | 3.1 | 4 min |
+| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | How often noise alone gives an orbit as strong as the measured ones: 4000 simulated data sets per noise model, D as a control | 3.1 | 20 min |
+| 5 | `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt` | The same question for the velocities of A and C | 3.1 | 3 min |
+| 6 | `cd recheck && python astrometry.py > astrometry_out.txt` | A second, separately written fit of the orbits from the positions | 3.1 | 3 min |
+| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | A second, separately written test of the velocities of A | 3.1 | 64 s |
+| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the velocities of C | 3.1 | 12 s |
+| 9 | `cd recheck && python period_controls.py > period_controls_out.txt` | Which periods in the velocities of A are echoes of the observation dates | 3.1 | 2 s |
+| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | The distance of C with and without terms tied to the scan direction | 4 | 4 s |
+| 11 | `cd novelty && python scripts/compare_dr.py` | What Gaia DR2, DR3 and DR4 say about A, B, C and D. Writes `novelty/compare_dr.md` | 3.2 | < 1 s |
+| 12 | `cd preprint && python fig1.py` | Figure 1 (`fig1.png`, `fig1.pdf`) | 3 | 4 s |
+| 13 | `cd preprint && python fig2.py` | Figure 2 | 3 | 2 s |
+| 14 | `cd preprint && python fig3.py` | Figure 3 | 3.1 | 5 s |
+| 15 | `cd preprint && python stability.py` | The stability limit of the orbits inside A (saved as `stability_out.txt`) | 3.3 | < 1 s |
+| 16 | `python check_paper_numbers.py` | Compares the numbers printed in the paper with the output files. Ends with "All numbers agree." | | < 1 s |
 
 Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 49 minutes. Yours will differ.
 

@@ -165,7 +165,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `cd selection && bash run_all.sh`. Another interpreter: `PY=<interpreter> bash run_all.sh`. From the archive, not from the saved answers: `bash run_all.sh --fresh` (needs the network; 1 to 2 hours by the comment at the top of the script). For the package versions see the note under `s7_tyc_field.py`.
 
-**Time.** 3 min
+**Time.** 3 min
 
 ### `s1_records.py`
 
@@ -185,7 +185,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `python s1_records.py` from `selection/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ### `s2_neighbours.py`
 
@@ -206,7 +206,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `python s2_neighbours.py` from `selection/`. Later steps import `angsep` and `COLS` from this module.
 
-**Time.** 13 s
+**Time.** 13 s
 
 ### `s3_select.py`
 
@@ -227,7 +227,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `python s3_select.py` from `selection/`. No network needed.
 
-**Time.** 7 s
+**Time.** 7 s
 
 ### `s4_nss.py`
 
@@ -246,7 +246,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `python s4_nss.py` from `selection/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ### `s4_count.py`
 
@@ -267,7 +267,7 @@ The default of the argument `variant` is `plan`; the scripts of this folder alwa
 
 **Run.** `python s4_count.py` from `selection/`. No network needed.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ### `s5_fields.py`
 
@@ -290,7 +290,7 @@ The docstring records one difference from `PREREG.md`: the plan was to download 
 
 **Run.** `python s5_fields.py` from `selection/`.
 
-**Time.** 2 min
+**Time.** 2 min
 
 ### `s5_shift.py`
 
@@ -312,7 +312,7 @@ The docstring records one difference from `PREREG.md`: the plan was to download 
 
 **Run.** `python s5_shift.py` from `selection/`.
 
-**Time.** 3 s
+**Time.** 3 s
 
 ### `s6_inject.py`
 
@@ -336,7 +336,7 @@ The random seed is fixed in the script (line 21), so a re-run gives the same tab
 
 **Run.** `python s6_inject.py` from `selection/`. No network needed.
 
-**Time.** 11 s
+**Time.** 11 s
 
 ### `s7_tyc_field.py`
 
@@ -357,7 +357,7 @@ The random seed is fixed in the script (line 21), so a re-run gives the same tab
 
 **Run.** `python s7_tyc_field.py` from `selection/`. This step needs numpy below 2. Lines 36 to 39 write the edges of the declination strips into the query text with `!r`. numpy 1.x prints such a number as plain digits. numpy 2 prints it as `np.float64(...)`, so the query text changes, the cache key changes with it, and the saved answers in `raw/` are not found.
 
-**Time.** 2 s
+**Time.** 2 s
 
 ### `s8_hip66514.py`
 
@@ -376,7 +376,7 @@ The random seed is fixed in the script (line 21), so a re-run gives the same tab
 
 **Run.** `python s8_hip66514.py` from `selection/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
 
 ### `s9_candidates.py`
 
@@ -400,4 +400,4 @@ The systems are numbered in the order of the input table, so system 1 is TYC 718
 
 **Run.** `python s9_candidates.py` from `selection/`.
 
-**Time.** < 1 s
+**Time.** < 1 s
