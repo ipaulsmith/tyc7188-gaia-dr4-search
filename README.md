@@ -72,18 +72,18 @@ star across the sky. Angles are in arcseconds (arcsec, 1/3600 of a degree) or in
 thousandths of that (mas). Distances between stars are in astronomical units (au, the
 distance from the Earth to the Sun).
 
-| Question | How it was computed | Script |
+| Step | What it does | Script |
 |---|---|---|
-| Which stars to search | Every star for which Gaia DR4 gives two orbits at once, if its parallax is above 1 mas (nearer than 1000 parsec): 2077 stars | [`s1_records.py`](selection/s1_records.py) |
-| What lies next to each of them | Every Gaia source within 10 000 au on the sky. Radius of the circle in arcsec = 10 x parallax in mas | [`s2_neighbours.py`](selection/s2_neighbours.py) |
-| Is a neighbour at the same distance | The two parallaxes must differ by less than 3 times their combined error (6 times for pairs closer than 4 arcsec) | [`crit.py`](selection/crit.py), [`s3_select.py`](selection/s3_select.py) |
-| Does it drift the same way | Difference of the two proper motions, in mas per year, must be at most 0.44 x parallax^1.5 / sqrt(separation in arcsec) + 2 x its error. The first term is the largest difference that an orbit of this size can cause (El-Badry et al. 2021) | [`crit.py`](selection/crit.py), [`s3_select.py`](selection/s3_select.py) |
-| How many stars a group counts | A member with two orbits counts as 3 stars; with one orbit, an eclipse record or a measured acceleration as 2; otherwise as 1. Each partner in a Gaia resolved pair adds 1 | [`s4_nss.py`](selection/s4_nss.py), [`s4_count.py`](selection/s4_count.py) |
-| How often the rule accepts a stranger by chance | Every central star is moved to 16 other places on the sky and the same rule is applied there. 5 chance neighbours in 16 repeats, about 0.3 per search | [`s5_fields.py`](selection/s5_fields.py), [`s5_shift.py`](selection/s5_shift.py) |
-| Does the rule lose real companions | 20 artificial companions on random orbits are placed next to every star, with Gaia-like errors. The rule keeps 99.6 % of those within 10 000 au | [`s6_inject.py`](selection/s6_inject.py) |
-| Are the two long orbits of TYC 7188-1606-1 real | The orbits are fitted again from the single Gaia measurements, then compared with 4000 sets of pure noise for each of four kinds of noise. None is as strong | [`check2_epoch_fit.py`](check2/check2_epoch_fit.py), [`e1_astrometry.py`](orbits_extra/scripts/e1_astrometry.py) |
-| How far and how wide | Distance in parsec = 1000 / parallax in mas = 57. Separation in au = angle in arcsec x distance in parsec = 114 x 56.6 = 6450 | [`check_paper_numbers.py`](check_paper_numbers.py) |
-| Can the 17.4 d and 505 d orbits last | The period ratio is 505 / 17.4 = 29. The stability limit of Mardling and Aarseth (2001) for these orbits is 13 to 17, so the ratio is above it | [`stability.py`](preprint/stability.py) |
+| Pick the stars | Takes every star with two orbits in Gaia DR4 that is nearer than 1000 parsec (parallax above 1 mas). There are 2077. | [`s1_records.py`](selection/s1_records.py) |
+| Find the neighbours | Lists every Gaia star within 10 000 au of each of them. | [`s2_neighbours.py`](selection/s2_neighbours.py) |
+| Same distance? | Keeps a neighbour if its parallax agrees within 3 errors. For pairs closer than 4 arcsec, within 6 errors. | [`crit.py`](selection/crit.py), [`s3_select.py`](selection/s3_select.py) |
+| Same motion? | Keeps it if it drifts across the sky like the central star. A small difference is allowed, as much as an orbit can cause. The rule is from El-Badry et al. (2021): at most 0.44 × parallax^1.5 / √separation + 2 errors, in mas per year. | [`crit.py`](selection/crit.py), [`s3_select.py`](selection/s3_select.py) |
+| Count the stars | A star with two orbits counts as 3. A star with one orbit, an eclipse or a measured acceleration counts as 2. Any other star counts as 1. Each partner in a Gaia resolved pair adds 1. | [`s4_nss.py`](selection/s4_nss.py), [`s4_count.py`](selection/s4_count.py) |
+| Test for chance | Moves every star to 16 other places in the sky and searches again. 5 strangers got through in 16 runs, about 0.3 per search. | [`s5_fields.py`](selection/s5_fields.py), [`s5_shift.py`](selection/s5_shift.py) |
+| Test for losses | Puts 20 fake companions on random orbits next to every star, with Gaia-like errors. The search keeps 99.6 % of those within 10 000 au. | [`s6_inject.py`](selection/s6_inject.py) |
+| Check the two long orbits of TYC 7188-1606-1 | Fits them again from the single Gaia measurements. Then makes 4000 noise-only data sets for each of four kinds of noise. None gives an orbit as strong. | [`check2_epoch_fit.py`](check2/check2_epoch_fit.py), [`e1_astrometry.py`](orbits_extra/scripts/e1_astrometry.py) |
+| Distance and gap | Distance = 1000 / parallax = 57 parsec. Gap = 114 arcsec × 56.6 parsec = 6450 au. | [`check_paper_numbers.py`](check_paper_numbers.py) |
+| Can the 17.4 d and 505 d orbits last? | 505 / 17.4 = 29. The limit of Mardling and Aarseth (2001) for these orbits is 13 to 17, and 29 is above it. | [`stability.py`](preprint/stability.py) |
 
 Every number of the paper and the script that gives it: [docs/paper_numbers.md](docs/paper_numbers.md).
 
@@ -189,22 +189,22 @@ environment of the Install section, and overwrites its own output in place, so
 
 | # | Command | What it does | Paper | Time |
 |:-:|---|---|:-:|--:|
-| 1 | `cd selection && bash run_all.sh` | The eleven search scripts `s1` to `s9`, from the saved answers of the Gaia archive in `selection/raw/`. Writes the tables, summaries and logs in `selection/out/`, the candidate list among them, and `selection/SHA256SUMS` | 2 | 3 min |
-| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements; tests whether D, the scan direction or chance could fake it | 3.1 | 13 min |
-| 3 | `cd check2 && python check2_rv85.py > check2_rv85_out.txt` | Finds where an 85 d peak in the velocities of C comes from | 3.1 | 4 min |
-| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | How often noise alone gives an orbit as strong as the measured ones: 4000 simulated data sets per noise model, D as a control | 3.1 | 20 min |
-| 5 | `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt` | The same question for the velocities of A and C | 3.1 | 3 min |
-| 6 | `cd recheck && python astrometry.py > astrometry_out.txt` | A second, separately written fit of the orbits from the positions | 3.1 | 3 min |
-| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | A second, separately written test of the velocities of A | 3.1 | 64 s |
-| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the velocities of C | 3.1 | 12 s |
-| 9 | `cd recheck && python period_controls.py > period_controls_out.txt` | Which periods in the velocities of A are echoes of the observation dates | 3.1 | 2 s |
-| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | The distance of C with and without terms tied to the scan direction | 4 | 4 s |
-| 11 | `cd novelty && python scripts/compare_dr.py` | What Gaia DR2, DR3 and DR4 say about A, B, C and D. Writes `novelty/compare_dr.md` | 3.2 | < 1 s |
-| 12 | `cd preprint && python fig1.py` | Figure 1 (`fig1.png`, `fig1.pdf`) | 3 | 4 s |
-| 13 | `cd preprint && python fig2.py` | Figure 2 | 3 | 2 s |
-| 14 | `cd preprint && python fig3.py` | Figure 3 | 3.1 | 5 s |
-| 15 | `cd preprint && python stability.py` | The stability limit of the orbits inside A (saved as `stability_out.txt`) | 3.3 | < 1 s |
-| 16 | `python check_paper_numbers.py` | Compares the numbers printed in the paper with the output files. Ends with "All numbers agree." | | < 1 s |
+| 1 | `cd selection && bash run_all.sh` | Runs the whole search, scripts `s1` to `s9`. Uses the saved Gaia answers in `selection/raw/`. Writes the candidate list and the other tables to `selection/out/`, and the checksums to `selection/SHA256SUMS`. | 2 | 3 min |
+| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements. Checks whether D, the scan direction or chance could fake it. | 3.1 | 13 min |
+| 3 | `cd check2 && python check2_rv85.py > check2_rv85_out.txt` | Finds where an 85 d signal in the speeds of C towards or away from us comes from. | 3.1 | 4 min |
+| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | Checks how often pure noise gives an orbit as strong as the real ones. 4000 fake data sets for each kind of noise, with D as a control. | 3.1 | 20 min |
+| 5 | `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt` | The same check for the speeds of A and C. | 3.1 | 3 min |
+| 6 | `cd recheck && python astrometry.py > astrometry_out.txt` | Fits the orbits from the positions again, with code written separately. | 3.1 | 3 min |
+| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | Tests the speeds of A again, with code written separately. | 3.1 | 64 s |
+| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the speeds of C. | 3.1 | 12 s |
+| 9 | `cd recheck && python period_controls.py > period_controls_out.txt` | Finds which periods in the speeds of A are only echoes of the observing dates. | 3.1 | 2 s |
+| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | Works out the distance of C with and without corrections tied to the scan direction. | 4 | 4 s |
+| 11 | `cd novelty && python scripts/compare_dr.py` | Compares what Gaia DR2, DR3 and DR4 say about A, B, C and D. Writes `novelty/compare_dr.md`. | 3.2 | < 1 s |
+| 12 | `cd preprint && python fig1.py` | Draws Figure 1 (`fig1.png`, `fig1.pdf`). | 3 | 4 s |
+| 13 | `cd preprint && python fig2.py` | Draws Figure 2. | 3 | 2 s |
+| 14 | `cd preprint && python fig3.py` | Draws Figure 3. | 3.1 | 5 s |
+| 15 | `cd preprint && python stability.py` | Works out the stability limit of the orbits inside A. Saves `stability_out.txt`. | 3.3 | < 1 s |
+| 16 | `python check_paper_numbers.py` | Checks every number in the paper against the output files. Ends with "All numbers agree." | | < 1 s |
 
 Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 49 minutes. Yours will differ.
 
