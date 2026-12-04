@@ -3,6 +3,14 @@
 <p align="center">by Pavel Rabtsevich</p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24843857"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24843857.svg" alt="Preprint DOI 10.5281/zenodo.24843857"></a>
+  <a href="https://doi.org/10.5281/zenodo.24843286"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24843286.svg" alt="Archive DOI 10.5281/zenodo.24843286"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/python-3.12-blue" alt="Python 3.12"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code licence MIT"></a>
+  <a href="#data-and-licences"><img src="https://img.shields.io/badge/results-CC%20BY%204.0-blue" alt="Results licence CC BY 4.0"></a>
+</p>
+
+<p align="center">
   <b>A candidate system of seven stars, found in a search of Gaia DR4</b><br>
   Reproducibility package of the paper
 </p>
