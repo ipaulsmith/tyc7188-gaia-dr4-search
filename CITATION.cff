@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these data, please cite the preprint (preferred citation below) and this archive."
+title: "Reproducibility package: search of Gaia DR4 two-orbit stars for wide companions, and the seven-star candidate TYC 7188-1606-1"
+version: "1"
+doi: 10.5281/zenodo.24843286
+authors:
+  - family-names: Rabtsevich
+    given-names: Pavel
+    orcid: "https://orcid.org/0009-0005-0654-6658"
+    affiliation: Independent Researcher
+preferred-citation:
+  type: article
+  status: preprint
+  title: "A Gaia DR4 search for systems of four or more stars, with a candidate seven-star system, TYC 7188-1606-1"
+  authors:
+    - family-names: Rabtsevich
+      given-names: Pavel
+      orcid: "https://orcid.org/0009-0005-0654-6658"
+      affiliation: Independent Researcher
+  year: 2026
+  doi: 10.5281/zenodo.24843857
