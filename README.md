@@ -1,5 +1,7 @@
 <h1 align="center">TYC 7188-1606-1</h1>
 
+<p align="center">by Pavel Rabtsevich</p>
+
 <p align="center">
   <b>A candidate system of seven stars, found in a search of Gaia DR4</b><br>
   Reproducibility package of the paper
