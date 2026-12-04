@@ -27,6 +27,27 @@ only the two top systems were checked one by one.
 
 The paper is in [`preprint/tyc7188.pdf`](preprint/tyc7188.pdf).
 
+## The top candidate, TYC 7188-1606-1
+
+Gaia sees four points of light, A, B, C and D, in two groups 6450 au apart on the sky.
+A holds three stars and C holds two: they are known only from their orbits. That makes
+seven stars, four in group A+B and three in group C+D.
+
+<p align="center">
+  <img src="preprint/fig2.png" alt="Hierarchy of the candidate system: who orbits whom" width="720">
+</p>
+<p align="center"><em>Who orbits whom. Open circles are pairs, with the orbital period in days (d) or the separation on the sky. Filled circles are stars. Figure 2 of the paper.</em></p>
+
+<p align="center">
+  <img src="preprint/fig1.png" alt="The two groups on the sky and their motion over 1000 years" width="720">
+</p>
+<p align="center"><em>The two groups on the sky, as offsets from star A (North up, East left). The arrows show how far each group moves across the sky in 1000 years. They are almost equal and parallel: the groups move together. Right: each group enlarged. Figure 1 of the paper.</em></p>
+
+<p align="center">
+  <img src="preprint/fig3.png" alt="Radial velocities of star C against the phase of its 477 d orbit" width="720">
+</p>
+<p align="center"><em>A second look at one orbit. Dots: the speed of C towards or away from us (radial velocity), measured 43 times by Gaia DR4, against the place in its 477.3 d orbit. Line: the orbit found from the positions of C on the sky; only its size and the mean speed are fitted to the dots. Bottom: dots minus line. Figure 3 of the paper.</em></p>
+
 ## How it was computed, in plain words
 
 A few words first. The *parallax* of a star is its small yearly shift on the sky; the nearer
