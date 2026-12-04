@@ -1,13 +1,93 @@
 # Reproducibility package: search of Gaia DR4 two-orbit stars for wide companions, and the seven-star candidate TYC 7188-1606-1
 
-## This private repository
+## The `dr4-multiples` command (this private repository)
 
-- Explanation of every script in plain Russian: start at [docs/START.md](docs/START.md).
-- Preprint on Zenodo: https://doi.org/10.5281/zenodo.24843857
-- Code and data archive on Zenodo: https://doi.org/10.5281/zenodo.24843286
+Code, cached Gaia archive answers and outputs behind a search of Gaia DR4 for systems of
+four or more stars, and its top candidate, TYC 7188-1606-1 (a candidate system of seven
+stars). The `dr4-multiples` command checks the numbers of the paper, re-runs the published
+scripts in a temporary copy, and shows the candidate system of any star of the list.
+The published files are byte for byte those of Zenodo version 1 (in this file only this
+section is added); the command is a layer on top and changes none of them.
 
-The folders `docs/` and `unpublished/` are not part of the Zenodo package. Everything below
-this section is the README of the published package, unchanged.
+### Installation
+
+Python 3.9 or newer (tested with Python 3.12). From the repository folder:
+
+```
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install --no-deps -e .
+```
+
+`requirements.txt` holds the exact versions used here (numpy 1.26.4, scipy 1.13.0,
+matplotlib 3.9.4, pytest and what they pull in). `uv.lock` holds the same three versions
+for `uv`. numpy has to stay below 2, see "How to re-run" below.
+
+### Quick start
+
+```
+.venv/bin/dr4-multiples check
+.venv/bin/dr4-multiples system 5448465052078103040
+.venv/bin/dr4-multiples reproduce
+```
+
+- `check` compares the numbers printed in the paper with the output files. It ends with
+  "All numbers agree." and exit code 0.
+- `system <Gaia DR4 source id>` shows the candidate system that has this star as a member.
+  It works offline for the 501 members of `candidates_final.csv`. Add `--json` for machine
+  output. Add `--live` to apply the same rules to any Gaia DR4 source with read-only
+  queries of the Gaia archive.
+- `reproduce` copies the published files to a temporary folder, runs there the commands of
+  "How to re-run" below, and reports which outputs are identical to the published ones.
+  It writes nothing into this folder. `--part NAME` runs one part, `--list` shows the parts.
+
+Output of the second command:
+
+```
+Candidate system 1 of 244 in the published list (Gaia DR4, version 1)
+Stars counted: 7
+Central star: Gaia DR4 5448465052078103040
+
+Gaia DR4 source id   role                   stars  why                          sep, au  flags
+5448465052078103040  central star               3  two orbits                       0.0  -
+5448465052078627584  neighbour                  1  single source                  108.6  -
+5448465189517583360  neighbour                  2  one orbit                     6453.0  -
+5448465189517583232  resolved pair partner      1  listed in nss_resolved_pair   6466.0  -
+
+Orbit solutions in Gaia DR4 (P in days):
+  5448465052078103040: OrbitalAlternativeMultiple P=504.820+17.447; SB2 P=17.434
+  5448465189517583360: OrbitalAlternativeAcceleration P=477.309
+
+Without members flagged as unreliable astrometry: 7 stars
+If acceleration alone adds no star: 7 stars
+Data: published list, version 1 (candidates_final.csv)
+Note: one of the two top systems of the list, checked by hand for the paper
+```
+
+Tests: `.venv/bin/python -m pytest` (add `-m "not live"` to leave out the tests that query
+the Gaia archive).
+
+### Documentation
+
+- How to use the command, in plain Russian: [docs/USAGE.md](docs/USAGE.md).
+- Every script explained, in plain Russian: start at [docs/START.md](docs/START.md).
+
+### Licence
+
+Code: MIT, see `LICENSE`. Results, tables, figures and text: CC BY 4.0. Gaia data: ESA Gaia
+terms of use. The full statement is in "Licences" at the end of this file.
+
+### How to cite
+
+- Preprint: https://doi.org/10.5281/zenodo.24843857
+- Code and data archive: https://doi.org/10.5281/zenodo.24843286
+- Machine-readable: `CITATION.cff`.
+
+### What is not in the Zenodo package
+
+`src/`, `tests/`, `pyproject.toml`, `requirements.txt`, `uv.lock`, `CITATION.cff`, `docs/`,
+`unpublished/` and this section. Everything below this section is the README of the
+published package, unchanged.
 
 Version 1, December 2026. Author: Pavel Rabtsevich.
 
