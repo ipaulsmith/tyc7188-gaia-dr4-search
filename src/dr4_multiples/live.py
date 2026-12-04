@@ -73,11 +73,21 @@ def nss_info(gtap, ids: list) -> dict:
     return info
 
 
+def _logged(cache: Path) -> int:
+    """Number of queries the archive has answered so far, from the query log in the cache folder."""
+    log = Path(cache) / "queries.jsonl"
+    if not log.is_file():
+        return 0
+    with open(log) as f:
+        return sum(1 for _ in f)
+
+
 def live_system(root: Path, source_id: str, cache: Path, fresh: bool = False) -> dict:
     """Apply the rules of the paper to one Gaia DR4 source and return a system record."""
     root = Path(root)
     if paths.is_inside(Path(cache), root):
         raise LiveError(f"The cache folder {cache} is inside the repository. Choose a folder outside it.")
+    sent_before = _logged(cache)
     with published.archive(root, cache, fresh) as mods:
         gtap, s2 = mods.gtap, mods.s2_neighbours
         seed = _all(gtap.tap_many([(f"SELECT {s2.COLS} FROM gaiadr4.gaia_source WHERE source_id = {source_id}",
@@ -119,7 +129,11 @@ def live_system(root: Path, source_id: str, cache: Path, fresh: bool = False) ->
             rows = rules.as_text_rows(rules.candidate_rows([group], src, s4, s2.angsep))
 
     rec = catalog.system_record(rows, source_id)
-    rec["data"] = "live query of the Gaia DR4 archive (gea.esac.esa.int)"
+    sent = _logged(cache) - sent_before
+    rec["archive_queries_sent"] = sent
+    rec["data"] = ("Gaia DR4 archive (gea.esac.esa.int), "
+                   + (f"{sent} queries sent now" if sent else "answers saved earlier in the cache folder, "
+                      "no query sent now (use --refresh to ask again)"))
     rec["system_number"] = None
     rec["systems_in_list"] = None
     rec["no_wide_companion"] = not pairs

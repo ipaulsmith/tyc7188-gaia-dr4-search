@@ -37,6 +37,7 @@ def test_live_equals_published(root, network, cache, source_id):
     assert got["in_paper_sample"] is True
     assert got["published_system_number"] == want["system_number"]
     assert not got["no_wide_companion"]
+    assert got["archive_queries_sent"] > 0  # the cache folder is new, so the answers are from the archive
     assert not catalog_file_in(cache, root)
 
 

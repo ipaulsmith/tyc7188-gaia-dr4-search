@@ -57,6 +57,25 @@ def published_files(root: Path) -> list:
     return out
 
 
+def _sums_without(path: Path, names: set) -> list:
+    rows = [line.split(None, 1) for line in path.read_text().splitlines() if line.strip()]
+    return sorted((name.strip(), digest) for digest, name in rows if name.strip() not in names)
+
+
+def known_difference(rel: str, new: Path, ref: Path):
+    """Explain a difference that the package README announces, or return None.
+
+    `run_all.sh` rewrites selection/SHA256SUMS. The published file is the original
+    list: it names the original `run_all.sh` and a `REPORT.md` that is not in the
+    package (README, "How to re-run"). Every other line has to be the same.
+    """
+    if rel == "selection/SHA256SUMS":
+        skip = {"run_all.sh", "REPORT.md"}
+        if _sums_without(new, skip) == _sums_without(ref, skip):
+            return "all checksums equal except the entries run_all.sh and REPORT.md, as the README says"
+    return None
+
+
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -120,7 +139,7 @@ def run(root: Path, parts: list | None = None, keep: bool = False, strict: bool 
     say(f"Python: {sys.executable}")
 
     env = dict(os.environ, PY=sys.executable, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg")
-    failed, total = [], dict(identical=0, differ=[], new=[], figures_differ=[])
+    failed, total = [], dict(identical=0, differ=[], new=[], figures_differ=[], expected=[])
     times = {}
     for part in parts:
         before = _snapshot(work)
@@ -151,7 +170,7 @@ def run(root: Path, parts: list | None = None, keep: bool = False, strict: bool 
         times[part] = time.perf_counter() - t_part
         after = _snapshot(work)
         written = sorted(rel for rel, st in after.items() if before.get(rel) != st)
-        same, differ, figs, new = 0, list(printed_differ), [], []
+        same, differ, figs, new, expected = 0, list(printed_differ), [], [], []
         for rel in written:
             ref = root / rel
             if not ref.is_file() or rel not in files:
@@ -160,11 +179,15 @@ def run(root: Path, parts: list | None = None, keep: bool = False, strict: bool 
                 same += 1
             elif rel.endswith(FIGURE_SUFFIXES):
                 figs.append(rel)
+            elif known_difference(rel, work / rel, ref):
+                expected.append(rel)
             else:
                 differ.append(rel)
         say(f"[{part}] files written: {len(written)}, identical to the published ones: {same}, "
-            f"differ: {len(differ)}, new: {len(new)}, figure files that differ: {len(figs)}; "
-            f"time {times[part]:.1f} s")
+            f"differ: {len(differ)}, new: {len(new)}, expected difference: {len(expected)}, "
+            f"figure files that differ: {len(figs)}; time {times[part]:.1f} s")
+        for rel in expected:
+            say(f"    expected difference: {rel} ({known_difference(rel, work / rel, root / rel)})")
         for rel in differ:
             say(f"    differs: {rel}")
         for rel in new:
@@ -175,6 +198,7 @@ def run(root: Path, parts: list | None = None, keep: bool = False, strict: bool 
         total["differ"] += differ
         total["new"] += new
         total["figures_differ"] += figs
+        total["expected"] += expected
 
     t_check = time.perf_counter()
     res = subprocess.run([sys.executable, "check_paper_numbers.py"], cwd=work, env=env, text=True,
@@ -190,7 +214,8 @@ def run(root: Path, parts: list | None = None, keep: bool = False, strict: bool 
 
     say()
     say(f"Summary: {total['identical']} files identical, {len(total['differ'])} differ, "
-        f"{len(total['new'])} new, {len(total['figures_differ'])} figure files differ in bytes; "
+        f"{len(total['new'])} new, {len(total['expected'])} with an expected difference, "
+        f"{len(total['figures_differ'])} figure files differ in bytes; "
         f"commands failed: {len(failed)}; total time {time.perf_counter() - t0:.1f} s")
     if keep:
         say(f"Working copy kept: {work}")
