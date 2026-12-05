@@ -195,16 +195,16 @@ Nothing is written into the repository folder.
 
 The parts are `search`, `check2`, `orbits_extra`, `recheck`, `novelty` and `figures`. The part `search` runs the shell script `selection/run_all.sh` on the saved answers of the archive, so it needs `bash` and no network.
 
-**Parts and time.** Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 49 minutes. Yours will differ.
+**Parts and time.** Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 59 minutes. Yours will differ.
 
 | Part | What it runs | Time |
 |---|---|---|
-| `search` | `bash run_all.sh` in `selection/` | 178 s |
-| `check2` | `check2_epoch_fit.py` (798 s), `check2_rv85.py` (241 s) | 1040 s |
-| `orbits_extra` | `e1_astrometry.py` (1228 s), `e2_rv.py` (203 s) | 1431 s |
-| `recheck` | `astrometry.py` (190 s), `velocity_a.py` (64 s), `velocity_c.py` (12 s), `period_controls.py` (2.4 s), `parallax_scan_terms.py` (4.2 s) | 273 s |
+| `search` | `bash run_all.sh` in `selection/` | 195 s |
+| `check2` | `check2_epoch_fit.py` (912 s), `check2_rv85.py` (250 s) | 1162 s |
+| `orbits_extra` | `e1_astrometry.py` (1743 s), `e2_rv.py` (170 s) | 1913 s |
+| `recheck` | `astrometry.py` (170 s), `velocity_a.py` (50 s), `velocity_c.py` (13 s), `period_controls.py` (1.9 s), `parallax_scan_terms.py` (2.0 s) | 237 s |
 | `novelty` | `scripts/compare_dr.py` | 0.1 s |
-| `figures` | `fig1.py` (3.9 s), `fig2.py` (2.5 s), `fig3.py` (5.3 s), `stability.py` (0.1 s) | 12 s |
+| `figures` | `fig1.py` (1.9 s), `fig2.py` (1.3 s), `fig3.py` (2.1 s), `stability.py` (0.0 s) | 5.3 s |
 | number check | `check_paper_numbers.py` | 0.1 s |
 
 **What it prints.** First the temporary folder and the number of files copied. Then one line per command, with `ok` or `FAILED` and the time; for a failed command the last lines of its error text follow. After each part comes a line of counts, and the names of the files that are not identical:
@@ -216,7 +216,7 @@ The parts are `search`, `check2`, `orbits_extra`, `recheck`, `novelty` and `figu
 
 After the last part come the line of the number check and a `Summary` line with the totals, the number of failed commands and the total time.
 
-
+**Result of the measured run.** 55 files identical, 0 differ, 0 new, 6 figure files differ in bytes, 0 commands failed. The number check ended with `All numbers agree.`
 
 **Options.**
 

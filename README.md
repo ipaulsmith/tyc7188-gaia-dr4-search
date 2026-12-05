@@ -181,7 +181,7 @@ Note: one of the two top systems of the list, checked by hand for the paper
 "sep, au" is the distance from the central star on the sky, in astronomical units.
 "stars" is how many stars this member counts for.
 
-### 3. Re-run every calculation of the paper and compare (about 49 minutes)
+### 3. Re-run every calculation of the paper and compare (about 59 minutes)
 
 ```bash
 .venv/bin/dr4-multiples reproduce
@@ -191,7 +191,45 @@ It copies the files to a temporary folder, runs all scripts there, and compares 
 they write with the one in the repository. Nothing in the repository is changed. More
 options (`--json`, `--live`, `--part`, the tests): [docs/USAGE.md](docs/USAGE.md).
 
+<details>
+<summary>Output</summary>
 
+```
+Working copy: <temporary folder> (1012 files, 1.4 s)
+Python: <the Python of the environment>
+[search] bash run_all.sh: ok (195.2 s)
+[search] files written: 44, identical to the committed ones: 44, differ: 0, new: 0, figure files that differ: 0; time 195.2 s
+[check2] python check2_epoch_fit.py: ok (912.3 s)
+[check2] python check2_rv85.py: ok (249.6 s)
+[check2] files written: 3, identical to the committed ones: 3, differ: 0, new: 0, figure files that differ: 0; time 1162.0 s
+[orbits_extra] python scripts/e1_astrometry.py: ok (1742.8 s)
+[orbits_extra] python scripts/e2_rv.py: ok (169.9 s)
+[orbits_extra] files written: 2, identical to the committed ones: 2, differ: 0, new: 0, figure files that differ: 0; time 1912.7 s
+[recheck] python astrometry.py: ok (169.9 s)
+[recheck] python velocity_a.py: ok (49.9 s)
+[recheck] python velocity_c.py: ok (12.9 s)
+[recheck] python period_controls.py: ok (1.9 s)
+[recheck] python recheck/parallax_scan_terms.py: ok (2.0 s)
+[recheck] files written: 5, identical to the committed ones: 5, differ: 0, new: 0, figure files that differ: 0; time 236.7 s
+[novelty] python scripts/compare_dr.py: ok (0.1 s)
+[novelty] files written: 1, identical to the committed ones: 1, differ: 0, new: 0, figure files that differ: 0; time 0.1 s
+[figures] python fig1.py: ok (1.9 s)
+[figures] python fig2.py: ok (1.3 s)
+[figures] python fig3.py: ok (2.1 s)
+[figures] python stability.py: ok (0.0 s)
+[figures] files written: 6, identical to the committed ones: 0, differ: 0, new: 0, figure files that differ: 6; time 5.3 s
+    figure differs in bytes: preprint/fig1.pdf
+    figure differs in bytes: preprint/fig1.png
+    figure differs in bytes: preprint/fig2.pdf
+    figure differs in bytes: preprint/fig2.png
+    figure differs in bytes: preprint/fig3.pdf
+    figure differs in bytes: preprint/fig3.png
+[numbers] python check_paper_numbers.py: ok (0.1 s): All numbers agree.
+
+Summary: 55 files identical, 0 differ, 0 new, 6 figure files differ in bytes; commands failed: 0; total time 3515.1 s
+```
+
+</details>
 
 ## Reproduce the paper step by step
 
@@ -203,23 +241,23 @@ environment of the Install section, and overwrites its own output in place, so
 | # | Command | What it does | Paper | Time |
 |:-:|---|---|:-:|--:|
 | 1 | `cd selection && bash run_all.sh` | Runs the whole search, scripts `s1` to `s9`. Uses the saved Gaia answers in `selection/raw/`. Writes the candidate list and the other tables to `selection/out/`, and the checksums to `selection/SHA256SUMS`. | 2 | 3 min |
-| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements. Checks whether D, the scan direction or chance could fake it. | 3.1 | 13 min |
+| 2 | `cd check2 && python check2_epoch_fit.py > check2_out.txt` | Fits the 477 d orbit of C again from the single Gaia measurements. Checks whether D, the scan direction or chance could fake it. | 3.1 | 15 min |
 | 3 | `cd check2 && python check2_rv85.py > check2_rv85_out.txt` | Finds where an 85 d signal in the speeds of C towards or away from us comes from. | 3.1 | 4 min |
-| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | Checks how often pure noise gives an orbit as strong as the real ones. 4000 fake data sets for each kind of noise, with D as a control. | 3.1 | 20 min |
+| 4 | `cd orbits_extra && python scripts/e1_astrometry.py > out/e1_astrometry.txt` | Checks how often pure noise gives an orbit as strong as the real ones. 4000 fake data sets for each kind of noise, with D as a control. | 3.1 | 29 min |
 | 5 | `cd orbits_extra && python scripts/e2_rv.py > out/e2_rv.txt` | The same check for the speeds of A and C. | 3.1 | 3 min |
 | 6 | `cd recheck && python astrometry.py > astrometry_out.txt` | Fits the orbits from the positions again, with code written separately. | 3.1 | 3 min |
-| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | Tests the speeds of A again, with code written separately. | 3.1 | 64 s |
-| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the speeds of C. | 3.1 | 12 s |
+| 7 | `cd recheck && python velocity_a.py > velocity_a_out.txt` | Tests the speeds of A again, with code written separately. | 3.1 | 50 s |
+| 8 | `cd recheck && python velocity_c.py > velocity_c_out.txt` | The same for the speeds of C. | 3.1 | 13 s |
 | 9 | `cd recheck && python period_controls.py > period_controls_out.txt` | Finds which periods in the speeds of A are only echoes of the observing dates. | 3.1 | 2 s |
-| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | Works out the distance of C with and without corrections tied to the scan direction. | 4 | 4 s |
+| 10 | `python recheck/parallax_scan_terms.py > recheck/parallax_scan_terms_out.txt` | Works out the distance of C with and without corrections tied to the scan direction. | 4 | 2 s |
 | 11 | `cd novelty && python scripts/compare_dr.py` | Compares what Gaia DR2, DR3 and DR4 say about A, B, C and D. Writes `novelty/compare_dr.md`. | 3.2 | < 1 s |
-| 12 | `cd preprint && python fig1.py` | Draws Figure 1 (`fig1.png`, `fig1.pdf`). | 3 | 4 s |
-| 13 | `cd preprint && python fig2.py` | Draws Figure 2. | 3 | 2 s |
-| 14 | `cd preprint && python fig3.py` | Draws Figure 3. | 3.1 | 5 s |
+| 12 | `cd preprint && python fig1.py` | Draws Figure 1 (`fig1.png`, `fig1.pdf`). | 3 | 2 s |
+| 13 | `cd preprint && python fig2.py` | Draws Figure 2. | 3 | 1 s |
+| 14 | `cd preprint && python fig3.py` | Draws Figure 3. | 3.1 | 2 s |
 | 15 | `cd preprint && python stability.py` | Works out the stability limit of the orbits inside A. Saves `stability_out.txt`. | 3.3 | < 1 s |
 | 16 | `python check_paper_numbers.py` | Checks every number in the paper against the output files. Ends with "All numbers agree." | | < 1 s |
 
-Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 49 minutes. Yours will differ.
+Times are from one full run on a laptop at lowered priority (`taskpolicy -b` on macOS). The whole run took about 59 minutes. Yours will differ.
 
 - `bash run_all.sh --fresh` deletes `raw/` and `out/` and asks the Gaia archive again
   (1 to 2 hours; the archive may answer differently later). It also deletes the log of

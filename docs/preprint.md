@@ -48,7 +48,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig1.py`, from `preprint/`.
 
-**Time.** 4 s
+**Time.** 2 s
 
 ### `fig2.py`
 
@@ -68,7 +68,7 @@ Figure files (`.png`, `.pdf`) carry a creation date and a library version inside
 
 **Run.** `python fig2.py`, from `preprint/`.
 
-**Time.** 2 s
+**Time.** 1 s
 
 ### `fig3.py`
 
@@ -98,7 +98,7 @@ The same fit is in two saved outputs: [`recheck/velocity_c_out.txt`](../recheck/
 
 **Run.** `python fig3.py`, from `preprint/`.
 
-**Time.** 5 s
+**Time.** 2 s
 
 ### `stability.py`
 

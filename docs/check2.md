@@ -75,7 +75,7 @@ One result speaks against the orbit and is kept in the report: on the 27 transit
 
 **Run.** From the package root: `cd check2 && python check2_epoch_fit.py > check2_out.txt`
 
-**Time.** 13 min
+**Time.** 15 min
 
 ### `check2_rv85.py`
 
